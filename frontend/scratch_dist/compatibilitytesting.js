@@ -139225,8 +139225,8 @@ class ScratchSubmitBadge extends react__WEBPACK_IMPORTED_MODULE_1__.Component {
       status,
       code
     } = this.state;
-    let text = "机位 …";
-    if (status === "ready" && code) text = "\u673A\u4F4D ".concat(code);else if (status === "sending") text = "提交中…";else if (status === "done") text = "✓ 已交给老师";else if (status === "error") text = code ? "✗ 提交失败，点此重试" : "✗ 连接失败，点此重试";
+    let text = "…";
+    if (status === "ready" && code) text = code;else if (status === "sending") text = "提交中…";else if (status === "done") text = "✓";else if (status === "error") text = code ? "✗ 提交失败，点此重试" : "✗ 连接失败，点此重试";
     const clickable = status === "ready" || status === "error";
     const color = status === "error" ? "#FF6680" : status === "done" ? "#4CBF56" : BASE_STYLE.color;
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("div", {
