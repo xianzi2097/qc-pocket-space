@@ -127139,8 +127139,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var classnames__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(classnames__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
 /* harmony import */ var redux__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! redux */ "./node_modules/redux/es/index.js");
-/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(/*! prop-types */ "./node_modules/prop-types/index.js");
-/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_49___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_49__);
+/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(/*! prop-types */ "./node_modules/prop-types/index.js");
+/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_50___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_50__);
 /* harmony import */ var lodash_bindall__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! lodash.bindall */ "./node_modules/lodash.bindall/index.js");
 /* harmony import */ var lodash_bindall__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(lodash_bindall__WEBPACK_IMPORTED_MODULE_3__);
 /* harmony import */ var bowser__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! bowser */ "./node_modules/bowser/src/bowser.js");
@@ -127164,34 +127164,36 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _login_dropdown_jsx__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./login-dropdown.jsx */ "./src/components/menu-bar/login-dropdown.jsx");
 /* harmony import */ var _containers_sb3_downloader_jsx__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../../containers/sb3-downloader.jsx */ "./src/containers/sb3-downloader.jsx");
 /* harmony import */ var _containers_save_to_course_jsx__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../../containers/save-to-course.jsx */ "./src/containers/save-to-course.jsx");
-/* harmony import */ var _containers_deletion_restorer_jsx__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../../containers/deletion-restorer.jsx */ "./src/containers/deletion-restorer.jsx");
-/* harmony import */ var _containers_turbo_mode_jsx__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ../../containers/turbo-mode.jsx */ "./src/containers/turbo-mode.jsx");
-/* harmony import */ var _containers_menu_bar_hoc_jsx__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ../../containers/menu-bar-hoc.jsx */ "./src/containers/menu-bar-hoc.jsx");
-/* harmony import */ var _settings_menu_jsx__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ./settings-menu.jsx */ "./src/components/menu-bar/settings-menu.jsx");
-/* harmony import */ var _reducers_modals__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ../../reducers/modals */ "./src/reducers/modals.js");
-/* harmony import */ var _reducers_mode__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ../../reducers/mode */ "./src/reducers/mode.js");
-/* harmony import */ var _reducers_time_travel__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ../../reducers/time-travel */ "./src/reducers/time-travel.js");
-/* harmony import */ var _reducers_project_state__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ../../reducers/project-state */ "./src/reducers/project-state.js");
-/* harmony import */ var _reducers_menus__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ../../reducers/menus */ "./src/reducers/menus.js");
-/* harmony import */ var _lib_collect_metadata__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ../../lib/collect-metadata */ "./src/lib/collect-metadata.js");
-/* harmony import */ var _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! ./menu-bar.css */ "./src/components/menu-bar/menu-bar.css");
-/* harmony import */ var _lib_assets_icon_tutorials_svg__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! ../../lib/assets/icon--tutorials.svg */ "./src/lib/assets/icon--tutorials.svg");
-/* harmony import */ var _icon_mystuff_png__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! ./icon--mystuff.png */ "./src/components/menu-bar/icon--mystuff.png");
-/* harmony import */ var _icon_profile_png__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! ./icon--profile.png */ "./src/components/menu-bar/icon--profile.png");
-/* harmony import */ var _icon_remix_svg__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ./icon--remix.svg */ "./src/components/menu-bar/icon--remix.svg");
-/* harmony import */ var _dropdown_caret_svg__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! ./dropdown-caret.svg */ "./src/components/menu-bar/dropdown-caret.svg");
-/* harmony import */ var _icon_about_svg__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! ./icon--about.svg */ "./src/components/menu-bar/icon--about.svg");
-/* harmony import */ var _icon_file_svg__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! ./icon--file.svg */ "./src/components/menu-bar/icon--file.svg");
-/* harmony import */ var _icon_edit_svg__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ./icon--edit.svg */ "./src/components/menu-bar/icon--edit.svg");
-/* harmony import */ var _icon_fullscreen_svg__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! ./icon--fullscreen.svg */ "./src/components/menu-bar/icon--fullscreen.svg");
-/* harmony import */ var _icon_unfullscreen_svg__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! ./icon--unfullscreen.svg */ "./src/components/menu-bar/icon--unfullscreen.svg");
-/* harmony import */ var _scratch_logo_svg__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(/*! ./scratch-logo.svg */ "./src/components/menu-bar/scratch-logo.svg");
-/* harmony import */ var _nineties_logo_svg__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(/*! ./nineties_logo.svg */ "./src/components/menu-bar/nineties_logo.svg");
-/* harmony import */ var _cat_logo_svg__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(/*! ./cat_logo.svg */ "./src/components/menu-bar/cat_logo.svg");
-/* harmony import */ var _prehistoric_logo_svg__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(/*! ./prehistoric-logo.svg */ "./src/components/menu-bar/prehistoric-logo.svg");
-/* harmony import */ var _oldtimey_logo_svg__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(/*! ./oldtimey-logo.svg */ "./src/components/menu-bar/oldtimey-logo.svg");
+/* harmony import */ var _containers_scratch_submit_badge_jsx__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../../containers/scratch-submit-badge.jsx */ "./src/containers/scratch-submit-badge.jsx");
+/* harmony import */ var _containers_deletion_restorer_jsx__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ../../containers/deletion-restorer.jsx */ "./src/containers/deletion-restorer.jsx");
+/* harmony import */ var _containers_turbo_mode_jsx__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ../../containers/turbo-mode.jsx */ "./src/containers/turbo-mode.jsx");
+/* harmony import */ var _containers_menu_bar_hoc_jsx__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ../../containers/menu-bar-hoc.jsx */ "./src/containers/menu-bar-hoc.jsx");
+/* harmony import */ var _settings_menu_jsx__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ./settings-menu.jsx */ "./src/components/menu-bar/settings-menu.jsx");
+/* harmony import */ var _reducers_modals__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ../../reducers/modals */ "./src/reducers/modals.js");
+/* harmony import */ var _reducers_mode__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ../../reducers/mode */ "./src/reducers/mode.js");
+/* harmony import */ var _reducers_time_travel__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ../../reducers/time-travel */ "./src/reducers/time-travel.js");
+/* harmony import */ var _reducers_project_state__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ../../reducers/project-state */ "./src/reducers/project-state.js");
+/* harmony import */ var _reducers_menus__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ../../reducers/menus */ "./src/reducers/menus.js");
+/* harmony import */ var _lib_collect_metadata__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! ../../lib/collect-metadata */ "./src/lib/collect-metadata.js");
+/* harmony import */ var _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! ./menu-bar.css */ "./src/components/menu-bar/menu-bar.css");
+/* harmony import */ var _lib_assets_icon_tutorials_svg__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! ../../lib/assets/icon--tutorials.svg */ "./src/lib/assets/icon--tutorials.svg");
+/* harmony import */ var _icon_mystuff_png__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! ./icon--mystuff.png */ "./src/components/menu-bar/icon--mystuff.png");
+/* harmony import */ var _icon_profile_png__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ./icon--profile.png */ "./src/components/menu-bar/icon--profile.png");
+/* harmony import */ var _icon_remix_svg__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! ./icon--remix.svg */ "./src/components/menu-bar/icon--remix.svg");
+/* harmony import */ var _dropdown_caret_svg__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! ./dropdown-caret.svg */ "./src/components/menu-bar/dropdown-caret.svg");
+/* harmony import */ var _icon_about_svg__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! ./icon--about.svg */ "./src/components/menu-bar/icon--about.svg");
+/* harmony import */ var _icon_file_svg__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ./icon--file.svg */ "./src/components/menu-bar/icon--file.svg");
+/* harmony import */ var _icon_edit_svg__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! ./icon--edit.svg */ "./src/components/menu-bar/icon--edit.svg");
+/* harmony import */ var _icon_fullscreen_svg__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! ./icon--fullscreen.svg */ "./src/components/menu-bar/icon--fullscreen.svg");
+/* harmony import */ var _icon_unfullscreen_svg__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(/*! ./icon--unfullscreen.svg */ "./src/components/menu-bar/icon--unfullscreen.svg");
+/* harmony import */ var _scratch_logo_svg__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(/*! ./scratch-logo.svg */ "./src/components/menu-bar/scratch-logo.svg");
+/* harmony import */ var _nineties_logo_svg__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(/*! ./nineties_logo.svg */ "./src/components/menu-bar/nineties_logo.svg");
+/* harmony import */ var _cat_logo_svg__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(/*! ./cat_logo.svg */ "./src/components/menu-bar/cat_logo.svg");
+/* harmony import */ var _prehistoric_logo_svg__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(/*! ./prehistoric-logo.svg */ "./src/components/menu-bar/prehistoric-logo.svg");
+/* harmony import */ var _oldtimey_logo_svg__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(/*! ./oldtimey-logo.svg */ "./src/components/menu-bar/oldtimey-logo.svg");
 /* eslint-disable react/jsx-no-undef */
 /* eslint-disable react/jsx-no-literals */
+
 
 
 
@@ -127254,18 +127256,18 @@ const MenuBarItemTooltip = _ref => {
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(react__WEBPACK_IMPORTED_MODULE_5__.Fragment, null, children);
   }
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_coming_soon_coming_soon_jsx__WEBPACK_IMPORTED_MODULE_11__.ComingSoonTooltip, {
-    className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].comingSoon, className),
+    className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].comingSoon, className),
     place: place,
-    tooltipClassName: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].comingSoonTooltip,
+    tooltipClassName: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].comingSoonTooltip,
     tooltipId: id
   }, children);
 };
 MenuBarItemTooltip.propTypes = {
-  children: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().node),
-  className: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().string),
-  enable: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  id: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().string),
-  place: prop_types__WEBPACK_IMPORTED_MODULE_49___default().oneOf(["top", "bottom", "left", "right"])
+  children: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().node),
+  className: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().string),
+  enable: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  id: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().string),
+  place: prop_types__WEBPACK_IMPORTED_MODULE_50___default().oneOf(["top", "bottom", "left", "right"])
 };
 const MenuItemTooltip = _ref2 => {
   let {
@@ -127274,21 +127276,21 @@ const MenuItemTooltip = _ref2 => {
     className
   } = _ref2;
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_coming_soon_coming_soon_jsx__WEBPACK_IMPORTED_MODULE_11__.ComingSoonTooltip, {
-    className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].comingSoon, className),
+    className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].comingSoon, className),
     place: "right",
-    tooltipClassName: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].comingSoonTooltip,
+    tooltipClassName: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].comingSoonTooltip,
     tooltipId: id
   }, children);
 };
 MenuItemTooltip.propTypes = {
-  children: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().node),
-  className: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().string),
-  id: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().string)
+  children: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().node),
+  className: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().string),
+  id: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().string)
 };
 const AboutButton = props => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_button_button_jsx__WEBPACK_IMPORTED_MODULE_8__["default"], {
-  className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].hoverable),
-  iconClassName: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].aboutIcon,
-  iconSrc: _icon_about_svg__WEBPACK_IMPORTED_MODULE_39__,
+  className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].hoverable),
+  iconClassName: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].aboutIcon,
+  iconSrc: _icon_about_svg__WEBPACK_IMPORTED_MODULE_40__,
   onClick: props.onClick
 });
 class MenuBar extends react__WEBPACK_IMPORTED_MODULE_5__.Component {
@@ -127374,13 +127376,13 @@ class MenuBar extends react__WEBPACK_IMPORTED_MODULE_5__.Component {
 
       // Change logo for modes
       if (mode === "1990") {
-        document.getElementById("logo_img").src = _nineties_logo_svg__WEBPACK_IMPORTED_MODULE_45__;
+        document.getElementById("logo_img").src = _nineties_logo_svg__WEBPACK_IMPORTED_MODULE_46__;
       } else if (mode === "2020") {
-        document.getElementById("logo_img").src = _cat_logo_svg__WEBPACK_IMPORTED_MODULE_46__;
+        document.getElementById("logo_img").src = _cat_logo_svg__WEBPACK_IMPORTED_MODULE_47__;
       } else if (mode === "1920") {
-        document.getElementById("logo_img").src = _oldtimey_logo_svg__WEBPACK_IMPORTED_MODULE_48__;
+        document.getElementById("logo_img").src = _oldtimey_logo_svg__WEBPACK_IMPORTED_MODULE_49__;
       } else if (mode === "220022BC") {
-        document.getElementById("logo_img").src = _prehistoric_logo_svg__WEBPACK_IMPORTED_MODULE_47__;
+        document.getElementById("logo_img").src = _prehistoric_logo_svg__WEBPACK_IMPORTED_MODULE_48__;
       } else {
         document.getElementById("logo_img").src = this.props.logo;
       }
@@ -127466,7 +127468,7 @@ class MenuBar extends react__WEBPACK_IMPORTED_MODULE_5__.Component {
       this.props.onRequestCloseFile();
       downloadProjectCallback();
       if (this.props.onProjectTelemetryEvent) {
-        const metadata = (0,_lib_collect_metadata__WEBPACK_IMPORTED_MODULE_32__["default"])(this.props.vm, this.props.projectTitle, this.props.locale);
+        const metadata = (0,_lib_collect_metadata__WEBPACK_IMPORTED_MODULE_33__["default"])(this.props.vm, this.props.projectTitle, this.props.locale);
         this.props.onProjectTelemetryEvent("projectDidSave", metadata);
       }
     };
@@ -127575,15 +127577,15 @@ class MenuBar extends react__WEBPACK_IMPORTED_MODULE_5__.Component {
       });
     }
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].hoverable, {
-        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].active]: this.props.aboutMenuOpen
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].hoverable, {
+        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].active]: this.props.aboutMenuOpen
       }),
       onMouseUp: this.props.onRequestOpenAbout
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("img", {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].aboutIcon,
-      src: _icon_about_svg__WEBPACK_IMPORTED_MODULE_39__
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].aboutIcon,
+      src: _icon_about_svg__WEBPACK_IMPORTED_MODULE_40__
     }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_menu_bar_menu_jsx__WEBPACK_IMPORTED_MODULE_15__["default"], {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarMenu),
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarMenu),
       open: this.props.aboutMenuOpen,
       place: "left",
       onRequestClose: this.props.onRequestCloseAbout
@@ -127604,49 +127606,53 @@ class MenuBar extends react__WEBPACK_IMPORTED_MODULE_5__.Component {
     const remixMessage = "改编";
     const newProjectMessage = "新作品";
     const remixButton = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_button_button_jsx__WEBPACK_IMPORTED_MODULE_8__["default"], {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarButton, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].remixButton),
-      iconClassName: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].remixButtonIcon,
-      iconSrc: _icon_remix_svg__WEBPACK_IMPORTED_MODULE_37__,
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarButton, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].remixButton),
+      iconClassName: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].remixButtonIcon,
+      iconSrc: _icon_remix_svg__WEBPACK_IMPORTED_MODULE_38__,
       onClick: this.handleClickRemix
     }, remixMessage);
     // Show the About button only if we have a handler for it (like in the desktop app)
     const aboutButton = this.buildAboutMenu(this.props.onClickAbout);
+    // 学生编辑页：左上角 logo 换成机位码按钮；老师/管理员/查看页仍是 logo
+    const showSubmitBadge = (0,_containers_scratch_submit_badge_jsx__WEBPACK_IMPORTED_MODULE_23__.shouldShowSubmitBadge)();
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_box_box_jsx__WEBPACK_IMPORTED_MODULE_7__["default"], {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(this.props.className, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBar)
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(this.props.className, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBar)
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].mainMenu
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].mainMenu
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].fileGroup
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].fileGroup
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarItem)
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("img", {
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarItem, {
+        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].hoverable]: showSubmitBadge
+      })
+    }, showSubmitBadge ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_containers_scratch_submit_badge_jsx__WEBPACK_IMPORTED_MODULE_23__["default"], null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("img", {
       id: "logo_img",
       alt: "Scratch",
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].scratchLogo, {
-        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].clickable]: typeof this.props.onClickLogo !== "undefined"
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].scratchLogo, {
+        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].clickable]: typeof this.props.onClickLogo !== "undefined"
       }),
       draggable: false,
       src: this.props.logo,
       onClick: this.props.onClickLogo
-    })), (this.props.canChangeTheme || this.props.canChangeLanguage) && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_settings_menu_jsx__WEBPACK_IMPORTED_MODULE_26__["default"], {
+    })), (this.props.canChangeTheme || this.props.canChangeLanguage) && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_settings_menu_jsx__WEBPACK_IMPORTED_MODULE_27__["default"], {
       canChangeLanguage: this.props.canChangeLanguage,
       canChangeTheme: this.props.canChangeTheme,
       onRequestClose: this.props.onRequestCloseSettings,
       onRequestOpen: this.props.onClickSettings,
       settingsMenuOpen: this.props.settingsMenuOpen
     }), this.props.canManageFiles && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].hoverable, {
-        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].active]: this.props.fileMenuOpen
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].hoverable, {
+        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].active]: this.props.fileMenuOpen
       }),
       onMouseUp: this.props.onClickFile
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("img", {
-      src: _icon_file_svg__WEBPACK_IMPORTED_MODULE_40__
+      src: _icon_file_svg__WEBPACK_IMPORTED_MODULE_41__
     }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("span", {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].collapsibleLabel
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].collapsibleLabel
     }, "\u6587\u4EF6"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("img", {
-      src: _dropdown_caret_svg__WEBPACK_IMPORTED_MODULE_38__
+      src: _dropdown_caret_svg__WEBPACK_IMPORTED_MODULE_39__
     }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_menu_bar_menu_jsx__WEBPACK_IMPORTED_MODULE_15__["default"], {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarMenu),
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarMenu),
       open: this.props.fileMenuOpen,
       place: "right",
       onRequestClose: this.props.onRequestCloseFile
@@ -127664,33 +127670,33 @@ class MenuBar extends react__WEBPACK_IMPORTED_MODULE_5__.Component {
       className: className,
       onClick: this.getSaveToComputerHandler(downloadProjectCallback)
     }, "\u4FDD\u5B58\u5230\u7535\u8111"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].hoverable, {
-        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].active]: this.props.editMenuOpen
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].hoverable, {
+        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].active]: this.props.editMenuOpen
       }),
       onMouseUp: this.props.onClickEdit
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("img", {
-      src: _icon_edit_svg__WEBPACK_IMPORTED_MODULE_41__
+      src: _icon_edit_svg__WEBPACK_IMPORTED_MODULE_42__
     }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("span", {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].collapsibleLabel
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].collapsibleLabel
     }, "\u7F16\u8F91"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("img", {
-      src: _dropdown_caret_svg__WEBPACK_IMPORTED_MODULE_38__
+      src: _dropdown_caret_svg__WEBPACK_IMPORTED_MODULE_39__
     }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_menu_bar_menu_jsx__WEBPACK_IMPORTED_MODULE_15__["default"], {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarMenu),
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarMenu),
       open: this.props.editMenuOpen,
       place: "right",
       onRequestClose: this.props.onRequestCloseEdit
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_containers_deletion_restorer_jsx__WEBPACK_IMPORTED_MODULE_23__["default"], null, (handleRestore, _ref3) => {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_containers_deletion_restorer_jsx__WEBPACK_IMPORTED_MODULE_24__["default"], null, (handleRestore, _ref3) => {
       let {
         restorable,
         deletedItem
       } = _ref3;
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_menu_menu_jsx__WEBPACK_IMPORTED_MODULE_16__.MenuItem, {
         className: classnames__WEBPACK_IMPORTED_MODULE_0___default()({
-          [_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].disabled]: !restorable
+          [_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].disabled]: !restorable
         }),
         onClick: this.handleRestoreOption(handleRestore)
       }, this.restoreOptionMessage(deletedItem));
-    }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_menu_menu_jsx__WEBPACK_IMPORTED_MODULE_16__.MenuSection, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_containers_turbo_mode_jsx__WEBPACK_IMPORTED_MODULE_24__["default"], null, (toggleTurboMode, _ref4) => {
+    }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_menu_menu_jsx__WEBPACK_IMPORTED_MODULE_16__.MenuSection, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_containers_turbo_mode_jsx__WEBPACK_IMPORTED_MODULE_25__["default"], null, (toggleTurboMode, _ref4) => {
       let {
         turboMode
       } = _ref4;
@@ -127698,20 +127704,20 @@ class MenuBar extends react__WEBPACK_IMPORTED_MODULE_5__.Component {
         onClick: toggleTurboMode
       }, turboMode ? "关闭加速模式" : "打开加速模式");
     })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].hoverable),
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].hoverable),
       onClick: this.handleToggleBrowserFullscreen,
       title: this.state.isBrowserFullscreen ? "退出全屏" : "进入全屏"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("img", {
-      src: this.state.isBrowserFullscreen ? _icon_unfullscreen_svg__WEBPACK_IMPORTED_MODULE_43__ : _icon_fullscreen_svg__WEBPACK_IMPORTED_MODULE_42__
+      src: this.state.isBrowserFullscreen ? _icon_unfullscreen_svg__WEBPACK_IMPORTED_MODULE_44__ : _icon_fullscreen_svg__WEBPACK_IMPORTED_MODULE_43__
     }), "\u7F29\u653E"), this.props.isTotallyNormal && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].hoverable, {
-        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].active]: this.props.modeMenuOpen
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].hoverable, {
+        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].active]: this.props.modeMenuOpen
       }),
       onMouseUp: this.props.onClickMode
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].editMenu)
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].editMenu)
     }, "\u6A21\u5F0F"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_menu_bar_menu_jsx__WEBPACK_IMPORTED_MODULE_15__["default"], {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarMenu),
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarMenu),
       open: this.props.modeMenuOpen,
       place: "right",
       onRequestClose: this.props.onRequestCloseMode
@@ -127719,33 +127725,33 @@ class MenuBar extends react__WEBPACK_IMPORTED_MODULE_5__.Component {
       onClick: this.handleSetMode("NOW")
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("span", {
       className: classnames__WEBPACK_IMPORTED_MODULE_0___default()({
-        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].inactive]: !this.props.modeNow
+        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].inactive]: !this.props.modeNow
       })
     }, "✓"), " 普通模式"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_menu_menu_jsx__WEBPACK_IMPORTED_MODULE_16__.MenuItem, {
       onClick: this.handleSetMode("2020")
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("span", {
       className: classnames__WEBPACK_IMPORTED_MODULE_0___default()({
-        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].inactive]: !this.props.mode2020
+        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].inactive]: !this.props.mode2020
       })
     }, "✓"), " Caturday模式"))))), this.props.canEditTitle ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].growable)
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].growable)
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(MenuBarItemTooltip, {
       enable: true,
       id: "title-field"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_project_title_input_jsx__WEBPACK_IMPORTED_MODULE_17__["default"], {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].titleFieldGrowable)
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].titleFieldGrowable)
     }))) : this.props.authorUsername && this.props.authorUsername !== this.props.username ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_author_info_jsx__WEBPACK_IMPORTED_MODULE_18__["default"], {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].authorInfo,
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].authorInfo,
       imageUrl: this.props.authorThumbnailUrl,
       projectTitle: this.props.projectTitle,
       userId: this.props.authorId,
       username: this.props.authorUsername
     }) : null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarItem)
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarItem)
     }, this.props.canShare ? (this.props.isShowingProject || this.props.isUpdating) && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_containers_project_watcher_jsx__WEBPACK_IMPORTED_MODULE_14__["default"], {
       onDoneUpdating: this.props.onSeeCommunity
     }, waitForUpdate => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_share_button_jsx__WEBPACK_IMPORTED_MODULE_10__["default"], {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarButton,
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarButton,
       isShared: this.props.isShared
       /* eslint-disable react/jsx-no-bind */,
       onClick: () => {
@@ -127755,13 +127761,13 @@ class MenuBar extends react__WEBPACK_IMPORTED_MODULE_5__.Component {
     })) : this.props.showComingSoon ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(MenuBarItemTooltip, {
       id: "share-button"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_share_button_jsx__WEBPACK_IMPORTED_MODULE_10__["default"], {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarButton
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarButton
     })) : [], this.props.canRemix ? remixButton : []), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].communityButtonWrapper)
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].communityButtonWrapper)
     }, this.props.enableCommunity ? (this.props.isShowingProject || this.props.isUpdating) && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_containers_project_watcher_jsx__WEBPACK_IMPORTED_MODULE_14__["default"], {
       onDoneUpdating: this.props.onSeeCommunity
     }, waitForUpdate => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_community_button_jsx__WEBPACK_IMPORTED_MODULE_9__["default"], {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarButton
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarButton
       /* eslint-disable react/jsx-no-bind */,
       onClick: () => {
         this.handleClickSeeCommunity(waitForUpdate);
@@ -127770,40 +127776,40 @@ class MenuBar extends react__WEBPACK_IMPORTED_MODULE_5__.Component {
     })) : this.props.showComingSoon ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(MenuBarItemTooltip, {
       id: "community-button"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_community_button_jsx__WEBPACK_IMPORTED_MODULE_9__["default"], {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarButton
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarButton
     })) : []), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_divider_divider_jsx__WEBPACK_IMPORTED_MODULE_12__["default"], {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].divider)
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].divider)
     }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].fileGroup
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].fileGroup
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
       "aria-label": "\u6559\u7A0B",
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].hoverable),
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].hoverable),
       onClick: this.props.onOpenTipLibrary
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("img", {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].helpIcon,
-      src: _lib_assets_icon_tutorials_svg__WEBPACK_IMPORTED_MODULE_34__
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].helpIcon,
+      src: _lib_assets_icon_tutorials_svg__WEBPACK_IMPORTED_MODULE_35__
     }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("span", {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].tutorialsLabel
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].tutorialsLabel
     }, "\u6559\u7A0B")))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].accountInfoGroup
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].accountInfoGroup
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarItem
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarItem
     }, this.props.canSave && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_save_status_jsx__WEBPACK_IMPORTED_MODULE_13__["default"], null)), this.props.sessionExists ? this.props.username ?
     /*#__PURE__*/
     // ************ user is logged in ************
     react__WEBPACK_IMPORTED_MODULE_5__.createElement(react__WEBPACK_IMPORTED_MODULE_5__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("a", {
       href: "/mystuff/"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].hoverable, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].mystuffButton)
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].hoverable, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].mystuffButton)
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("img", {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].mystuffIcon,
-      src: _icon_mystuff_png__WEBPACK_IMPORTED_MODULE_35__
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].mystuffIcon,
+      src: _icon_mystuff_png__WEBPACK_IMPORTED_MODULE_36__
     }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_containers_account_nav_jsx__WEBPACK_IMPORTED_MODULE_19__["default"], {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].hoverable, {
-        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].active]: this.props.accountMenuOpen
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].hoverable, {
+        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].active]: this.props.accountMenuOpen
       }),
       isOpen: this.props.accountMenuOpen,
-      menuBarMenuClassName: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarMenu),
+      menuBarMenuClassName: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarMenu),
       onClick: this.props.onClickAccount,
       onClose: this.props.onRequestCloseAccount,
       onLogOut: this.props.onLogOut
@@ -127812,15 +127818,15 @@ class MenuBar extends react__WEBPACK_IMPORTED_MODULE_5__.Component {
     // ********* user not logged in, but a session exists
     // ********* so they can choose to log in
     react__WEBPACK_IMPORTED_MODULE_5__.createElement(react__WEBPACK_IMPORTED_MODULE_5__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].hoverable),
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].hoverable),
       key: "join",
       onMouseUp: this.props.onOpenRegistration
     }, "\u52A0\u5165 Scratch"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].hoverable),
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].hoverable),
       key: "login",
       onMouseUp: this.props.onClickLogin
     }, "\u767B\u5F55", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_login_dropdown_jsx__WEBPACK_IMPORTED_MODULE_20__["default"], {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarMenu),
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarMenu),
       isOpen: this.props.loginMenuOpen,
       renderLogin: this.props.renderLogin,
       onClose: this.props.onRequestCloseLogin
@@ -127830,23 +127836,23 @@ class MenuBar extends react__WEBPACK_IMPORTED_MODULE_5__.Component {
     react__WEBPACK_IMPORTED_MODULE_5__.createElement(react__WEBPACK_IMPORTED_MODULE_5__.Fragment, null, this.props.showComingSoon ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(react__WEBPACK_IMPORTED_MODULE_5__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(MenuBarItemTooltip, {
       id: "mystuff"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].hoverable, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].mystuffButton)
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].hoverable, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].mystuffButton)
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("img", {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].mystuffIcon,
-      src: _icon_mystuff_png__WEBPACK_IMPORTED_MODULE_35__
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].mystuffIcon,
+      src: _icon_mystuff_png__WEBPACK_IMPORTED_MODULE_36__
     }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].hoverable, _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].accountNavMenu, {
-        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].active]: this.state.scratchCatMenuOpen
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarItem, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].hoverable, _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].accountNavMenu, {
+        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].active]: this.state.scratchCatMenuOpen
       }),
       onMouseUp: this.handleToggleScratchCatMenu
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("img", {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].profileIcon,
-      src: _icon_profile_png__WEBPACK_IMPORTED_MODULE_36__
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].profileIcon,
+      src: _icon_profile_png__WEBPACK_IMPORTED_MODULE_37__
     }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("span", null, "scratch-cat"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("img", {
-      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].dropdownCaretIcon,
-      src: _dropdown_caret_svg__WEBPACK_IMPORTED_MODULE_38__
+      className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].dropdownCaretIcon,
+      src: _dropdown_caret_svg__WEBPACK_IMPORTED_MODULE_39__
     }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_menu_bar_menu_jsx__WEBPACK_IMPORTED_MODULE_15__["default"], {
-      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].menuBarMenu),
+      className: classnames__WEBPACK_IMPORTED_MODULE_0___default()(_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].menuBarMenu),
       open: this.state.scratchCatMenuOpen,
       place: "left",
       onRequestClose: this.handleCloseScratchCatMenu
@@ -127854,19 +127860,19 @@ class MenuBar extends react__WEBPACK_IMPORTED_MODULE_5__.Component {
       onMouseDown: this.handleGenerateBlockNumbers
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("span", {
       className: classnames__WEBPACK_IMPORTED_MODULE_0___default()({
-        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].inactive]: !this.state.showLineNumbers
+        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].inactive]: !this.state.showLineNumbers
       })
     }, "✓"), " 显示行号"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_menu_menu_jsx__WEBPACK_IMPORTED_MODULE_16__.MenuItem, {
       onMouseDown: this.handleToggleSketchPad
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("span", {
       className: classnames__WEBPACK_IMPORTED_MODULE_0___default()({
-        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].inactive]: !this.props.sketchPadOpen
+        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].inactive]: !this.props.sketchPadOpen
       })
     }, "✓"), " 画板"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_menu_menu_jsx__WEBPACK_IMPORTED_MODULE_16__.MenuItem, {
       onMouseDown: this.handleToggleBlockWhitelist
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("span", {
       className: classnames__WEBPACK_IMPORTED_MODULE_0___default()({
-        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].inactive]: !this.state.showBlockWhitelist
+        [_menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].inactive]: !this.state.showBlockWhitelist
       })
     }, "✓"), " 积木白名单"), (() => {
       try {
@@ -127882,151 +127888,151 @@ class MenuBar extends react__WEBPACK_IMPORTED_MODULE_5__.Component {
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement(_menu_menu_jsx__WEBPACK_IMPORTED_MODULE_16__.MenuItem, {
         onMouseDown: this.getSaveToCourseHandler(saveToCourse)
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("span", {
-        className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_33__["default"].inactive
+        className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].inactive
       }, "✓"), " 保存到课程");
     }))))) : [])), aboutButton);
   }
 }
 MenuBar.propTypes = {
-  aboutMenuOpen: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  accountMenuOpen: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  authorId: prop_types__WEBPACK_IMPORTED_MODULE_49___default().oneOfType([(prop_types__WEBPACK_IMPORTED_MODULE_49___default().string), (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool)]),
-  authorThumbnailUrl: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().string),
-  authorUsername: prop_types__WEBPACK_IMPORTED_MODULE_49___default().oneOfType([(prop_types__WEBPACK_IMPORTED_MODULE_49___default().string), (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool)]),
-  autoUpdateProject: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  canChangeLanguage: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  canChangeTheme: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  canCreateCopy: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  canCreateNew: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  canEditTitle: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  canManageFiles: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  canRemix: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  canSave: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  canShare: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  className: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().string),
-  confirmReadyToReplaceProject: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  currentLocale: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().string).isRequired,
-  editMenuOpen: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  enableCommunity: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  fileMenuOpen: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  isShared: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  isShowingProject: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  onToggleSketchPad: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  isTotallyNormal: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  isUpdating: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  locale: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().string).isRequired,
-  loginMenuOpen: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  logo: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().string),
-  mode1920: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  mode1990: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  mode2020: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  mode220022BC: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  modeMenuOpen: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  modeNow: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  onClickAbout: prop_types__WEBPACK_IMPORTED_MODULE_49___default().oneOfType([(prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
+  aboutMenuOpen: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  accountMenuOpen: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  authorId: prop_types__WEBPACK_IMPORTED_MODULE_50___default().oneOfType([(prop_types__WEBPACK_IMPORTED_MODULE_50___default().string), (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool)]),
+  authorThumbnailUrl: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().string),
+  authorUsername: prop_types__WEBPACK_IMPORTED_MODULE_50___default().oneOfType([(prop_types__WEBPACK_IMPORTED_MODULE_50___default().string), (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool)]),
+  autoUpdateProject: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  canChangeLanguage: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  canChangeTheme: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  canCreateCopy: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  canCreateNew: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  canEditTitle: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  canManageFiles: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  canRemix: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  canSave: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  canShare: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  className: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().string),
+  confirmReadyToReplaceProject: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  currentLocale: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().string).isRequired,
+  editMenuOpen: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  enableCommunity: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  fileMenuOpen: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  isShared: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  isShowingProject: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  onToggleSketchPad: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  isTotallyNormal: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  isUpdating: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  locale: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().string).isRequired,
+  loginMenuOpen: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  logo: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().string),
+  mode1920: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  mode1990: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  mode2020: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  mode220022BC: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  modeMenuOpen: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  modeNow: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  onClickAbout: prop_types__WEBPACK_IMPORTED_MODULE_50___default().oneOfType([(prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
   // button mode: call this callback when the About button is clicked
-  prop_types__WEBPACK_IMPORTED_MODULE_49___default().arrayOf(
+  prop_types__WEBPACK_IMPORTED_MODULE_50___default().arrayOf(
   // menu mode: list of items in the About menu
-  prop_types__WEBPACK_IMPORTED_MODULE_49___default().shape({
-    title: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().string),
+  prop_types__WEBPACK_IMPORTED_MODULE_50___default().shape({
+    title: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().string),
     // text for the menu item
-    onClick: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func) // call this callback when the menu item is clicked
+    onClick: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func) // call this callback when the menu item is clicked
   }))]),
-  onClickAccount: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onClickEdit: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onClickFile: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onClickLogin: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onClickLogo: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onClickMode: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onClickNew: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onClickRemix: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onClickSave: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onClickSaveAsCopy: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onClickSettings: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onLogOut: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onOpenRegistration: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onOpenTipLibrary: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onProjectTelemetryEvent: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onRequestCloseAbout: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onRequestCloseAccount: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onRequestCloseEdit: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onRequestCloseFile: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onRequestCloseLogin: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onRequestCloseMode: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onRequestCloseSettings: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onRequestOpenAbout: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onSeeCommunity: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onSetTimeTravelMode: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onShare: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onStartSelectingFileUpload: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  onToggleLoginOpen: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  projectTitle: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().string),
-  renderLogin: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  sessionExists: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  settingsMenuOpen: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  sketchPadOpen: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  shouldSaveBeforeTransition: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().func),
-  showComingSoon: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  username: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().string),
-  userOwnsProject: (prop_types__WEBPACK_IMPORTED_MODULE_49___default().bool),
-  vm: prop_types__WEBPACK_IMPORTED_MODULE_49___default().instanceOf((scratch_vm__WEBPACK_IMPORTED_MODULE_6___default())).isRequired
+  onClickAccount: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onClickEdit: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onClickFile: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onClickLogin: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onClickLogo: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onClickMode: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onClickNew: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onClickRemix: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onClickSave: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onClickSaveAsCopy: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onClickSettings: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onLogOut: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onOpenRegistration: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onOpenTipLibrary: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onProjectTelemetryEvent: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onRequestCloseAbout: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onRequestCloseAccount: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onRequestCloseEdit: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onRequestCloseFile: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onRequestCloseLogin: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onRequestCloseMode: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onRequestCloseSettings: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onRequestOpenAbout: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onSeeCommunity: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onSetTimeTravelMode: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onShare: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onStartSelectingFileUpload: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  onToggleLoginOpen: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  projectTitle: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().string),
+  renderLogin: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  sessionExists: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  settingsMenuOpen: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  sketchPadOpen: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  shouldSaveBeforeTransition: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().func),
+  showComingSoon: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  username: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().string),
+  userOwnsProject: (prop_types__WEBPACK_IMPORTED_MODULE_50___default().bool),
+  vm: prop_types__WEBPACK_IMPORTED_MODULE_50___default().instanceOf((scratch_vm__WEBPACK_IMPORTED_MODULE_6___default())).isRequired
 };
 MenuBar.defaultProps = {
-  logo: _scratch_logo_svg__WEBPACK_IMPORTED_MODULE_44__,
+  logo: _scratch_logo_svg__WEBPACK_IMPORTED_MODULE_45__,
   onShare: () => {}
 };
 const mapStateToProps = (state, ownProps) => {
   const loadingState = state.scratchGui.projectState.loadingState;
   const user = state.session && state.session.session && state.session.session.user;
   return {
-    aboutMenuOpen: (0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.aboutMenuOpen)(state),
-    accountMenuOpen: (0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.accountMenuOpen)(state),
+    aboutMenuOpen: (0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.aboutMenuOpen)(state),
+    accountMenuOpen: (0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.accountMenuOpen)(state),
     currentLocale: state.locales.locale,
-    fileMenuOpen: (0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.fileMenuOpen)(state),
-    editMenuOpen: (0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.editMenuOpen)(state),
-    isUpdating: (0,_reducers_project_state__WEBPACK_IMPORTED_MODULE_30__.getIsUpdating)(loadingState),
-    isShowingProject: (0,_reducers_project_state__WEBPACK_IMPORTED_MODULE_30__.getIsShowingProject)(loadingState),
+    fileMenuOpen: (0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.fileMenuOpen)(state),
+    editMenuOpen: (0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.editMenuOpen)(state),
+    isUpdating: (0,_reducers_project_state__WEBPACK_IMPORTED_MODULE_31__.getIsUpdating)(loadingState),
+    isShowingProject: (0,_reducers_project_state__WEBPACK_IMPORTED_MODULE_31__.getIsShowingProject)(loadingState),
     locale: state.locales.locale,
-    loginMenuOpen: (0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.loginMenuOpen)(state),
-    modeMenuOpen: (0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.modeMenuOpen)(state),
+    loginMenuOpen: (0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.loginMenuOpen)(state),
+    modeMenuOpen: (0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.modeMenuOpen)(state),
     projectTitle: state.scratchGui.projectTitle,
     sessionExists: state.session && typeof state.session.session !== "undefined",
-    settingsMenuOpen: (0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.settingsMenuOpen)(state),
+    settingsMenuOpen: (0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.settingsMenuOpen)(state),
     username: user ? user.username : null,
     userOwnsProject: ownProps.authorUsername && user && ownProps.authorUsername === user.username,
     vm: state.scratchGui.vm,
-    mode220022BC: (0,_reducers_time_travel__WEBPACK_IMPORTED_MODULE_29__.isTimeTravel220022BC)(state),
-    mode1920: (0,_reducers_time_travel__WEBPACK_IMPORTED_MODULE_29__.isTimeTravel1920)(state),
-    mode1990: (0,_reducers_time_travel__WEBPACK_IMPORTED_MODULE_29__.isTimeTravel1990)(state),
-    mode2020: (0,_reducers_time_travel__WEBPACK_IMPORTED_MODULE_29__.isTimeTravel2020)(state),
-    modeNow: (0,_reducers_time_travel__WEBPACK_IMPORTED_MODULE_29__.isTimeTravelNow)(state)
+    mode220022BC: (0,_reducers_time_travel__WEBPACK_IMPORTED_MODULE_30__.isTimeTravel220022BC)(state),
+    mode1920: (0,_reducers_time_travel__WEBPACK_IMPORTED_MODULE_30__.isTimeTravel1920)(state),
+    mode1990: (0,_reducers_time_travel__WEBPACK_IMPORTED_MODULE_30__.isTimeTravel1990)(state),
+    mode2020: (0,_reducers_time_travel__WEBPACK_IMPORTED_MODULE_30__.isTimeTravel2020)(state),
+    modeNow: (0,_reducers_time_travel__WEBPACK_IMPORTED_MODULE_30__.isTimeTravelNow)(state)
   };
 };
 const mapDispatchToProps = dispatch => ({
-  autoUpdateProject: () => dispatch((0,_reducers_project_state__WEBPACK_IMPORTED_MODULE_30__.autoUpdateProject)()),
-  onOpenTipLibrary: () => dispatch((0,_reducers_modals__WEBPACK_IMPORTED_MODULE_27__.openTipsLibrary)()),
-  onClickAccount: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.openAccountMenu)()),
-  onRequestCloseAccount: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.closeAccountMenu)()),
-  onClickFile: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.openFileMenu)()),
-  onRequestCloseFile: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.closeFileMenu)()),
-  onClickEdit: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.openEditMenu)()),
-  onRequestCloseEdit: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.closeEditMenu)()),
-  onClickLogin: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.openLoginMenu)()),
-  onRequestCloseLogin: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.closeLoginMenu)()),
-  onClickMode: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.openModeMenu)()),
-  onRequestCloseMode: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.closeModeMenu)()),
-  onRequestOpenAbout: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.openAboutMenu)()),
-  onRequestCloseAbout: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.closeAboutMenu)()),
-  onClickSettings: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.openSettingsMenu)()),
-  onRequestCloseSettings: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_31__.closeSettingsMenu)()),
-  onClickNew: needSave => dispatch((0,_reducers_project_state__WEBPACK_IMPORTED_MODULE_30__.requestNewProject)(needSave)),
-  onClickRemix: () => dispatch((0,_reducers_project_state__WEBPACK_IMPORTED_MODULE_30__.remixProject)()),
-  onClickSave: () => dispatch((0,_reducers_project_state__WEBPACK_IMPORTED_MODULE_30__.manualUpdateProject)()),
-  onClickSaveAsCopy: () => dispatch((0,_reducers_project_state__WEBPACK_IMPORTED_MODULE_30__.saveProjectAsCopy)()),
-  onSeeCommunity: () => dispatch((0,_reducers_mode__WEBPACK_IMPORTED_MODULE_28__.setPlayer)(true)),
-  onSetTimeTravelMode: mode => dispatch((0,_reducers_time_travel__WEBPACK_IMPORTED_MODULE_29__.setTimeTravel)(mode))
+  autoUpdateProject: () => dispatch((0,_reducers_project_state__WEBPACK_IMPORTED_MODULE_31__.autoUpdateProject)()),
+  onOpenTipLibrary: () => dispatch((0,_reducers_modals__WEBPACK_IMPORTED_MODULE_28__.openTipsLibrary)()),
+  onClickAccount: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.openAccountMenu)()),
+  onRequestCloseAccount: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.closeAccountMenu)()),
+  onClickFile: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.openFileMenu)()),
+  onRequestCloseFile: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.closeFileMenu)()),
+  onClickEdit: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.openEditMenu)()),
+  onRequestCloseEdit: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.closeEditMenu)()),
+  onClickLogin: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.openLoginMenu)()),
+  onRequestCloseLogin: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.closeLoginMenu)()),
+  onClickMode: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.openModeMenu)()),
+  onRequestCloseMode: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.closeModeMenu)()),
+  onRequestOpenAbout: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.openAboutMenu)()),
+  onRequestCloseAbout: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.closeAboutMenu)()),
+  onClickSettings: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.openSettingsMenu)()),
+  onRequestCloseSettings: () => dispatch((0,_reducers_menus__WEBPACK_IMPORTED_MODULE_32__.closeSettingsMenu)()),
+  onClickNew: needSave => dispatch((0,_reducers_project_state__WEBPACK_IMPORTED_MODULE_31__.requestNewProject)(needSave)),
+  onClickRemix: () => dispatch((0,_reducers_project_state__WEBPACK_IMPORTED_MODULE_31__.remixProject)()),
+  onClickSave: () => dispatch((0,_reducers_project_state__WEBPACK_IMPORTED_MODULE_31__.manualUpdateProject)()),
+  onClickSaveAsCopy: () => dispatch((0,_reducers_project_state__WEBPACK_IMPORTED_MODULE_31__.saveProjectAsCopy)()),
+  onSeeCommunity: () => dispatch((0,_reducers_mode__WEBPACK_IMPORTED_MODULE_29__.setPlayer)(true)),
+  onSetTimeTravelMode: mode => dispatch((0,_reducers_time_travel__WEBPACK_IMPORTED_MODULE_30__.setTimeTravel)(mode))
 });
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,redux__WEBPACK_IMPORTED_MODULE_2__.compose)(_containers_menu_bar_hoc_jsx__WEBPACK_IMPORTED_MODULE_25__["default"], (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps, mapDispatchToProps))(MenuBar));
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,redux__WEBPACK_IMPORTED_MODULE_2__.compose)(_containers_menu_bar_hoc_jsx__WEBPACK_IMPORTED_MODULE_26__["default"], (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps, mapDispatchToProps))(MenuBar));
 
 /***/ }),
 
@@ -136092,8 +136098,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! prop-types */ "./node_modules/prop-types/index.js");
-/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_25___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_25__);
+/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! prop-types */ "./node_modules/prop-types/index.js");
+/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_24___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_24__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
 /* harmony import */ var redux__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! redux */ "./node_modules/redux/es/index.js");
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
@@ -136118,14 +136124,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _lib_cloud_manager_hoc_jsx__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../lib/cloud-manager-hoc.jsx */ "./src/lib/cloud-manager-hoc.jsx");
 /* harmony import */ var _lib_system_preferences_hoc_jsx__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../lib/system-preferences-hoc.jsx */ "./src/lib/system-preferences-hoc.jsx");
 /* harmony import */ var _components_gui_gui_jsx__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../components/gui/gui.jsx */ "./src/components/gui/gui.jsx");
-/* harmony import */ var _scratch_submit_badge_jsx__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./scratch-submit-badge.jsx */ "./src/containers/scratch-submit-badge.jsx");
-/* harmony import */ var _lib_isScratchDesktop_js__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../lib/isScratchDesktop.js */ "./src/lib/isScratchDesktop.js");
-/* harmony import */ var _components_menu_bar_icon_preview_svg__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ../components/menu-bar/icon--preview.svg */ "./src/components/menu-bar/icon--preview.svg");
+/* harmony import */ var _lib_isScratchDesktop_js__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../lib/isScratchDesktop.js */ "./src/lib/isScratchDesktop.js");
+/* harmony import */ var _components_menu_bar_icon_preview_svg__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../components/menu-bar/icon--preview.svg */ "./src/components/menu-bar/icon--preview.svg");
 const _excluded = ["assetHost", "cloudHost", "error", "isError", "isScratchDesktop", "isShowingProject", "onProjectLoaded", "onStorageInit", "onUpdateProjectId", "onVmInit", "projectHost", "projectId", "children", "fetchingProject", "isLoading", "loadingStateVisible"];
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var s = Object.getOwnPropertySymbols(e); for (r = 0; r < s.length; r++) o = s[r], t.includes(o) || {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (e.includes(n)) continue; t[n] = r[n]; } return t; }
-
 
 
 
@@ -136167,7 +136171,7 @@ const setProjectIdMetadata = projectId => {
 };
 class GUI extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
   componentDidMount() {
-    (0,_lib_isScratchDesktop_js__WEBPACK_IMPORTED_MODULE_23__.setIsScratchDesktop)(this.props.isScratchDesktop);
+    (0,_lib_isScratchDesktop_js__WEBPACK_IMPORTED_MODULE_22__.setIsScratchDesktop)(this.props.isScratchDesktop);
     this.props.onStorageInit(_lib_storage__WEBPACK_IMPORTED_MODULE_16__["default"]);
     this.props.onVmInit(this.props.vm);
     setProjectIdMetadata(this.props.projectId);
@@ -136287,7 +136291,7 @@ class GUI extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       }
       const btn = document.createElement("div");
       btn.id = "preview-btn";
-      btn.innerHTML = '<img src="' + _components_menu_bar_icon_preview_svg__WEBPACK_IMPORTED_MODULE_24__ + '" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;" />示例';
+      btn.innerHTML = '<img src="' + _components_menu_bar_icon_preview_svg__WEBPACK_IMPORTED_MODULE_23__ + '" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;" />示例';
       btn.title = "预览完整项目效果";
       btn.className = fullscreenDiv.className;
       btn.addEventListener("click", () => {
@@ -136584,49 +136588,30 @@ class GUI extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       componentProps = _objectWithoutProperties(_this$props, _excluded);
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_gui_gui_jsx__WEBPACK_IMPORTED_MODULE_21__["default"], _extends({
       loading: fetchingProject || isLoading || loadingStateVisible
-    }, componentProps), children, this.renderSubmitBadge());
-  }
-
-  /**
-   * 机位码角标只出现在学生编辑页：
-   * 查看页（?code=）、播放器、老师/管理员的编辑器都不显示。
-   */
-  renderSubmitBadge() {
-    if (this.props.isPlayerOnly) return null;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("code")) return null;
-    let role = "guest";
-    try {
-      const rawUser = localStorage.getItem("user");
-      role = rawUser && JSON.parse(rawUser).role || "guest";
-    } catch (e) {
-      role = "guest";
-    }
-    if (role === "teacher" || role === "admin") return null;
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_scratch_submit_badge_jsx__WEBPACK_IMPORTED_MODULE_22__["default"], null);
+    }, componentProps), children);
   }
 }
 GUI.propTypes = {
-  assetHost: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().string),
-  children: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().node),
-  cloudHost: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().string),
-  error: prop_types__WEBPACK_IMPORTED_MODULE_25___default().oneOfType([(prop_types__WEBPACK_IMPORTED_MODULE_25___default().object), (prop_types__WEBPACK_IMPORTED_MODULE_25___default().string)]),
-  fetchingProject: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().bool),
-  isError: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().bool),
-  isLoading: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().bool),
-  isScratchDesktop: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().bool),
-  isShowingProject: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().bool),
-  isTotallyNormal: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().bool),
-  loadingStateVisible: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().bool),
-  onProjectLoaded: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().func),
-  onSeeCommunity: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().func),
-  onStorageInit: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().func),
-  onUpdateProjectId: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().func),
-  onVmInit: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().func),
-  projectHost: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().string),
-  projectId: prop_types__WEBPACK_IMPORTED_MODULE_25___default().oneOfType([(prop_types__WEBPACK_IMPORTED_MODULE_25___default().string), (prop_types__WEBPACK_IMPORTED_MODULE_25___default().number)]),
-  telemetryModalVisible: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().bool),
-  vm: prop_types__WEBPACK_IMPORTED_MODULE_25___default().instanceOf((scratch_vm__WEBPACK_IMPORTED_MODULE_4___default())).isRequired
+  assetHost: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().string),
+  children: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().node),
+  cloudHost: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().string),
+  error: prop_types__WEBPACK_IMPORTED_MODULE_24___default().oneOfType([(prop_types__WEBPACK_IMPORTED_MODULE_24___default().object), (prop_types__WEBPACK_IMPORTED_MODULE_24___default().string)]),
+  fetchingProject: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().bool),
+  isError: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().bool),
+  isLoading: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().bool),
+  isScratchDesktop: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().bool),
+  isShowingProject: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().bool),
+  isTotallyNormal: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().bool),
+  loadingStateVisible: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().bool),
+  onProjectLoaded: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().func),
+  onSeeCommunity: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().func),
+  onStorageInit: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().func),
+  onUpdateProjectId: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().func),
+  onVmInit: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().func),
+  projectHost: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().string),
+  projectId: prop_types__WEBPACK_IMPORTED_MODULE_24___default().oneOfType([(prop_types__WEBPACK_IMPORTED_MODULE_24___default().string), (prop_types__WEBPACK_IMPORTED_MODULE_24___default().number)]),
+  telemetryModalVisible: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().bool),
+  vm: prop_types__WEBPACK_IMPORTED_MODULE_24___default().instanceOf((scratch_vm__WEBPACK_IMPORTED_MODULE_4___default())).isRequired
 };
 GUI.defaultProps = {
   isScratchDesktop: false,
@@ -139035,7 +139020,8 @@ ScanningStep.propTypes = {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
+/* harmony export */   shouldShowSubmitBadge: () => (/* binding */ shouldShowSubmitBadge)
 /* harmony export */ });
 /* harmony import */ var lodash_bindall__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lodash.bindall */ "./node_modules/lodash.bindall/index.js");
 /* harmony import */ var lodash_bindall__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_bindall__WEBPACK_IMPORTED_MODULE_0__);
@@ -139056,29 +139042,43 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
 
 
 /**
- * 机位码角标（学生编辑页右上角）：
+ * 机位码按钮（菜单栏左上角，替换 Scratch logo）：
  *  挂载时向后端注册/续期机位码并显示；点击 = 把当前 sb3 交给老师（死库存）。
  *  token 存 localStorage（scratch_session_token），刷新不换码；
  *  提交 401（会话被回收）→ 自动重注册换码再交一次。
+ *  只在学生编辑页出现（shouldShowSubmitBadge），老师/管理员看原 logo。
  */
 
 const TOKEN_KEY = "scratch_session_token";
 const API = "/api/scratch-codes";
+
+/** 是否显示机位码按钮（替换左上角 logo）：?code= 查看页与老师/管理员不显示 */
+const shouldShowSubmitBadge = () => {
+  try {
+    if (new URLSearchParams(window.location.search).get("code")) {
+      return false;
+    }
+    const rawUser = localStorage.getItem("user");
+    const role = rawUser && JSON.parse(rawUser).role || "guest";
+    return role !== "teacher" && role !== "admin";
+  } catch (e) {
+    return true;
+  }
+};
+
+// 菜单栏内联样式：与 .menu-bar-item 一致（紫底白字 0.75rem），不再是悬浮胶囊
 const BASE_STYLE = {
-  position: "fixed",
-  top: "60px",
-  right: "12px",
-  zIndex: 3000,
-  padding: "6px 14px",
-  borderRadius: "999px",
-  background: "rgba(77, 101, 214, 0.95)",
+  display: "flex",
+  alignItems: "center",
+  height: "100%",
   color: "#fff",
-  fontSize: "14px",
+  fontSize: "0.75rem",
   fontWeight: "bold",
-  fontFamily: "Helvetica Neue, Helvetica, Arial, sans-serif",
-  boxShadow: "0 2px 8px rgba(0, 0, 0, 0.25)",
+  fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+  letterSpacing: "0.5px",
   userSelect: "none",
-  letterSpacing: "0.5px"
+  whiteSpace: "nowrap",
+  cursor: "pointer"
 };
 class ScratchSubmitBadge extends react__WEBPACK_IMPORTED_MODULE_1__.Component {
   constructor(props) {
@@ -139228,13 +139228,14 @@ class ScratchSubmitBadge extends react__WEBPACK_IMPORTED_MODULE_1__.Component {
     let text = "机位 …";
     if (status === "ready" && code) text = "\u673A\u4F4D ".concat(code);else if (status === "sending") text = "提交中…";else if (status === "done") text = "✓ 已交给老师";else if (status === "error") text = code ? "✗ 提交失败，点此重试" : "✗ 连接失败，点此重试";
     const clickable = status === "ready" || status === "error";
+    const color = status === "error" ? "#FF6680" : status === "done" ? "#4CBF56" : BASE_STYLE.color;
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("div", {
       onClick: this.handleClick,
       title: "\u70B9\u51FB\u628A\u5F53\u524D\u4EE3\u7801\u4EA4\u7ED9\u8001\u5E08\u67E5\u770B",
       style: _objectSpread(_objectSpread({}, BASE_STYLE), {}, {
+        color,
         cursor: clickable ? "pointer" : "default",
-        opacity: status === "sending" ? 0.7 : 1,
-        background: status === "error" ? "rgba(219, 39, 119, 0.95)" : status === "done" ? "rgba(22, 163, 74, 0.95)" : BASE_STYLE.background
+        opacity: status === "sending" ? 0.75 : 1
       })
     }, text);
   }
