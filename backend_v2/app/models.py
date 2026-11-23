@@ -226,10 +226,20 @@ class ScratchSession(Base):
 
 
 class ScratchSubmission(Base):
-    """学生提交（死库存）：一码一行只留最新；sb3 本体在 data_v2/scratch/{code}.sb3"""
+    """学生提交（死库存）：一码一行只留最新、记归属老师；sb3 本体在 data_v2/scratch_submissions/{code}.sb3"""
     __tablename__ = "scratch_submissions"
 
     code: Mapped[str] = mapped_column(String(3), primary_key=True)
+    # 学生提交时所选老师（§3.12）：列表/下载按它隔离；老库补列为 NULL（旧测试数据不可见即可）
+    teacher_id: Mapped[str | None] = mapped_column(String(12), nullable=True, index=True)
     size: Mapped[int] = mapped_column(Integer, default=0)
     created_at: Mapped[str] = mapped_column(String(19), default=now_str)
     updated_at: Mapped[str] = mapped_column(String(19), default=now_str)
+
+
+class TeacherPresence(Base):
+    """老师在线心跳（§3.12）：30s TTL，学生提交前的选老师列表数据源；一师一行"""
+    __tablename__ = "teacher_presence"
+
+    teacher_id: Mapped[str] = mapped_column(String(12), primary_key=True)
+    last_seen: Mapped[str] = mapped_column(String(19), default=now_str)

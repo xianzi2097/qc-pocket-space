@@ -135,6 +135,7 @@ RESTful 的目的是**可预测**，不是纯度。以下 16 类接口使用动�
 | `POST /api/settings/recent-opens` | 记录一条历史，POST 创建语义成立 |
 | `POST /api/accounts/batch` | 对集合的**批量**创建，单条创建已有 `POST /api/accounts` |
 | `PUT /api/accounts/{id}/avatar/preset` | 幂等"放到某个预设"，PUT 放置语义 |
+| `POST /api/scratch-codes/presence` | 心跳是周期性动作、不是资源（无实体可 CRUD）；30s TTL 在线判定的数据源 |
 
 **新接口纪律**：先想"这是资源还是动作"——是资源就用 CRUD（§1.6 命名约定），确属一次性动作才开动作端点，并在本表登记理由。
 
@@ -372,17 +373,22 @@ trash(
 
 ### 3.12 机位码与学生提交（scratch-codes · 2026-11-23）
 
-> **落库两表**：`scratch_sessions`（token → 三位机位码，**匿名、无教室概念**，24h 静默回收）、`scratch_submissions`（一码一行**只留最新**，sb3 本体在磁盘 `data_v2/scratch/{code}.sb3`）。
-> **死库存**：学生点左上角机位码按钮（Scratch 菜单栏，替换 logo 位）→ sb3 快照进库；老师随时读库存——**双方都是一次性 HTTP、零长连接**（NAT 里出外进，服务器不需要主动找学生），学生关页面不影响查看。
+> **落库三表**：`scratch_sessions`（token → 三位机位码，**匿名**，24h 静默回收）、`scratch_submissions`（一码一行**只留最新**，带 `teacher_id` 归属，sb3 本体在磁盘 `data_v2/scratch_submissions/{code}.sb3`）、`teacher_presence`（老师心跳，在线判定数据源）。
+> **死库存**：学生点左上角机位码按钮（Scratch 菜单栏，替换 logo 位）→ **先弹框选在线老师** → sb3 快照进库并记 `teacher_id`；老师读**自己名下**的库存——双方都是一次性 HTTP、零长连接（NAT 里出外进，服务器不需要主动找学生），学生关页面不影响查看。
+> **在线**：老师打开 Scratch 后菜单栏每 5s `POST presence` 续期；学生拉在线老师列表只看 **30s 内有心跳**的（离线老师不出现，哪怕只有 1 位也弹框让学选）。
 > **红点**：老师端轮询列表 + 本机 localStorage 记 lastSeen（同邮箱 5s 轮询套路），后端不存已读态——每台老师机器各记各的。
-> **身份**：机位 token（注册时发）≠ 账号 token；码只是显示名，提交必须 token 与码绑定，拿别人的码提交 403。
+> **身份**：机位 token（注册时发）≠ 账号 token；码只是显示名，提交必须 token 与码绑定，拿别人的码提交 403；`teacher_id` 必填且校验必须是 teacher/admin 账号。
 
 | 方法 | 路径 | 功能 | 权限 |
 |---|---|---|---|
 | POST | `/api/scratch-codes` | 注册/续期机位码：带旧 token 原样续期（刷新不换码），否则从空闲池发 100~999（服务器发放、全局不撞号）→ `{code, token}` | 匿名 |
-| PUT | `/api/scratch-codes/{code}` | 提交 sb3（multipart `file`，Bearer=机位 token；覆盖式只留最新；流式落盘 + 同步行） | 机位 token |
-| GET | `/api/scratch-codes` | 提交列表：`{code, size, created_at, updated_at}` 按最新提交倒序（红点轮询与列表页共用） | teacher / admin |
+| PUT | `/api/scratch-codes/{code}` | 提交 sb3（multipart `file` + `teacher_id` **必填** = 学生所选老师；Bearer=机位 token；覆盖式只留最新，`teacher_id` 随每次提交更新） | 机位 token |
+| GET | `/api/scratch-codes` | 提交列表（**仅本人名下** `teacher_id=me`）：`{code, size, created_at, updated_at}` 按最新提交倒序（红点轮询与菜单弹框共用；别人的学生看不到） | teacher / admin |
+| GET | `/api/scratch-codes/teachers` | 在线老师列表 `{items:[{id, username}]}`：只回 30s 内有心跳的（学生提交前选老师） | 匿名 |
+| POST | `/api/scratch-codes/presence` | 老师心跳：upsert 本人 `last_seen`（打开 Scratch 后每 5s 一次） | teacher / admin |
 | GET | `/api/scratch-codes/{code}/download` | 最新 sb3 字节（`{code}.sb3`，新标签页只读打开；后端永不解析——D14） | teacher / admin |
+
+**菜单打开分支**（前端行为，接口同列表）：0 份提示无提交、1 份直开、≥2 份弹框列「机位+时间」任选。
 
 ---
 

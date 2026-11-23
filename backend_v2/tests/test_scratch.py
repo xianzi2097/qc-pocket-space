@@ -12,10 +12,12 @@ def _register(client, token=None):
     return resp.json()["data"]
 
 
-def _submit(client, code, token, data: bytes):
+def _submit(client, code, token, data: bytes, teacher_id: str | None = None):
+    """提交 sb3；teacher_id=学生所选老师（§3.12 必填，None 时用于验证 400）"""
     return client.put(
         f"/api/scratch-codes/{code}",
         headers={"Authorization": f"Bearer {token}"},
+        data={} if teacher_id is None else {"teacher_id": teacher_id},
         files={"file": ("project.sb3", io.BytesIO(data), "application/octet-stream")},
     )
 
@@ -23,6 +25,15 @@ def _submit(client, code, token, data: bytes):
 def _staff(client, login, **kw):
     """带老师权限的请求头（admin 即可，teacher/admin 同权限）"""
     return {"Authorization": f"Bearer {login(**kw)['token']}"}
+
+
+def _make_teacher(client, login, username):
+    """建一个老师号并登录，返回与 login() 同形状 {token, account}"""
+    made = client.post("/api/accounts", json={
+        "username": username, "password": "pass123", "role": "teacher",
+    }, headers=_staff(client, login))
+    assert made.status_code == 200, made.text
+    return login(username=username, password="pass123")
 
 
 # ---------------- 学生侧：注册 ----------------
@@ -56,9 +67,11 @@ def test_register_codes_are_unique_per_session(client):
 # ---------------- 学生侧：提交 ----------------
 
 def test_submit_stores_file_and_appears_in_list(client, login):
+    me = login()
     reg = _register(client)
     payload = b"sb3-bytes-v1"
-    resp = _submit(client, reg["code"], reg["token"], payload)
+    resp = _submit(client, reg["code"], reg["token"], payload,
+                   teacher_id=me["account"]["id"])
     assert resp.status_code == 200 and resp.json()["code"] == 0, resp.text
     assert resp.json()["data"]["size"] == len(payload)
 
@@ -71,9 +84,12 @@ def test_submit_stores_file_and_appears_in_list(client, login):
 
 def test_submit_keeps_latest_only(client, login):
     """只留最新：同码二次提交覆盖，列表仍是一行"""
+    me = login()
     reg = _register(client)
-    _submit(client, reg["code"], reg["token"], b"old-version")
-    _submit(client, reg["code"], reg["token"], b"new-version-longer")
+    _submit(client, reg["code"], reg["token"], b"old-version",
+            teacher_id=me["account"]["id"])
+    _submit(client, reg["code"], reg["token"], b"new-version-longer",
+            teacher_id=me["account"]["id"])
 
     items = [
         i for i in client.get(
@@ -110,9 +126,42 @@ def test_submit_rejects_bad_code_format(client):
     assert resp.json()["code"] == 1002
 
 
-def test_submit_rejects_empty_file(client):
+def test_submit_rejects_empty_file(client, login):
+    me = login()
     reg = _register(client)
-    resp = _submit(client, reg["code"], reg["token"], b"")
+    resp = _submit(client, reg["code"], reg["token"], b"",
+                   teacher_id=me["account"]["id"])
+    assert resp.status_code == 400
+    assert resp.json()["code"] == 1002
+
+
+def test_submit_requires_teacher_id(client):
+    """没选老师 → 400（学生点提交必须先弹框选在线老师）"""
+    reg = _register(client)
+    resp = _submit(client, reg["code"], reg["token"], b"x")
+    assert resp.status_code == 400
+    assert resp.json()["code"] == 1002
+
+
+def test_submit_rejects_unknown_teacher(client):
+    """teacher_id 指向不存在的账号 → 400"""
+    reg = _register(client)
+    resp = _submit(client, reg["code"], reg["token"], b"x",
+                   teacher_id="zzzzzzzzzzzz")
+    assert resp.status_code == 400
+    assert resp.json()["code"] == 1002
+
+
+def test_submit_rejects_student_as_teacher(client, login):
+    """学生账号不能当接收老师 → 400"""
+    made = client.post("/api/accounts", json={
+        "username": "scratch_stu2", "password": "pass123", "role": "student",
+    }, headers=_staff(client, login))
+    assert made.status_code == 200, made.text
+    stu = login(username="scratch_stu2", password="pass123")
+    reg = _register(client)
+    resp = _submit(client, reg["code"], reg["token"], b"x",
+                   teacher_id=stu["account"]["id"])
     assert resp.status_code == 400
     assert resp.json()["code"] == 1002
 
@@ -141,9 +190,11 @@ def test_list_forbidden_for_student(client, login):
 
 
 def test_download_returns_exact_bytes(client, login):
+    me = login()
     reg = _register(client)
     payload = b"exact-sb3-bytes-001"
-    _submit(client, reg["code"], reg["token"], payload)
+    _submit(client, reg["code"], reg["token"], payload,
+            teacher_id=me["account"]["id"])
 
     resp = client.get(
         f"/api/scratch-codes/{reg['code']}/download",
@@ -175,3 +226,98 @@ def test_download_rejects_bad_code_format(client, login):
     )
     assert resp.status_code == 400
     assert resp.json()["code"] == 1002
+
+
+# ---------------- 选老师：归属隔离 ----------------
+
+def test_list_scoped_to_own_teacher(client, login):
+    """跨教室隔离：B 名下的提交，A 的列表看不到（反之亦然）"""
+    b = _make_teacher(client, login, "scratch_tchr_b")
+    a = login()   # admin 最后登（D41 单端登录：建号时的再登会顶掉前一个 token）
+    reg = _register(client)
+    _submit(client, reg["code"], reg["token"], b"for-b",
+            teacher_id=b["account"]["id"])
+
+    def codes(who):
+        r = client.get("/api/scratch-codes",
+                       headers={"Authorization": f"Bearer {who['token']}"})
+        assert r.status_code == 200
+        return {i["code"] for i in r.json()["data"]["items"]}
+
+    assert reg["code"] in codes(b)
+    assert reg["code"] not in codes(a)
+
+
+def test_download_scoped_to_own_teacher(client, login):
+    """码只有三位可枚举：B 名下的提交，A 下载也必须 404（防横向越权）"""
+    b = _make_teacher(client, login, "scratch_tchr_d")
+    a = login()   # admin 最后登（D41 单端登录：建号时的再登会顶掉前一个 token）
+    reg = _register(client)
+    _submit(client, reg["code"], reg["token"], b"secret-b",
+            teacher_id=b["account"]["id"])
+    resp = client.get(
+        f"/api/scratch-codes/{reg['code']}/download",
+        headers={"Authorization": f"Bearer {a['token']}"},
+    )
+    assert resp.status_code == 404
+    assert resp.json()["code"] == 1004
+
+
+# ---------------- 在线老师：心跳 / 选老师列表 ----------------
+
+def test_presence_requires_login(client):
+    assert client.post("/api/scratch-codes/presence").status_code == 401
+
+
+def test_presence_forbidden_for_student(client, login):
+    made = client.post("/api/accounts", json={
+        "username": "scratch_stu3", "password": "pass123", "role": "student",
+    }, headers=_staff(client, login))
+    assert made.status_code == 200, made.text
+    stu = login(username="scratch_stu3", password="pass123")
+    resp = client.post(
+        "/api/scratch-codes/presence",
+        headers={"Authorization": f"Bearer {stu['token']}"},
+    )
+    assert resp.status_code == 403
+    assert resp.json()["code"] == 2005
+
+
+def test_teachers_list_shows_only_online(client, login):
+    """匿名可读；没心跳的老师不出现，心跳后出现（30s TTL）"""
+    c = _make_teacher(client, login, "scratch_tchr_c")   # 从没心跳过
+
+    def online():
+        r = client.get("/api/scratch-codes/teachers")
+        assert r.status_code == 200 and r.json()["code"] == 0
+        return {t["id"]: t["username"] for t in r.json()["data"]["items"]}
+
+    assert c["account"]["id"] not in online()            # 没心跳 → 不在线
+    r = client.post("/api/scratch-codes/presence",
+                    headers={"Authorization": f"Bearer {c['token']}"})
+    assert r.status_code == 200 and r.json()["code"] == 0
+    after = online()
+    assert c["account"]["id"] in after                   # 心跳 → 在线
+    assert after[c["account"]["id"]] == "scratch_tchr_c"  # 带 username 供学生显示
+
+
+def test_teachers_list_hides_stale(client, login):
+    """心跳超过 30s → 视为离线（把 last_seen 拨回过去验证）"""
+    me = login()
+    r = client.post("/api/scratch-codes/presence",
+                    headers={"Authorization": f"Bearer {me['token']}"})
+    assert r.status_code == 200
+
+    from app.db import SessionLocal
+    from app.models import TeacherPresence
+    db = SessionLocal()
+    try:
+        row = db.get(TeacherPresence, me["account"]["id"])
+        assert row is not None
+        row.last_seen = "2000-01-01 00:00:00"
+        db.commit()
+    finally:
+        db.close()
+
+    items = client.get("/api/scratch-codes/teachers").json()["data"]["items"]
+    assert me["account"]["id"] not in {t["id"] for t in items}

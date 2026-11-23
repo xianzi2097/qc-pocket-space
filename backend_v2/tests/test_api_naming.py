@@ -23,7 +23,7 @@ RESOURCE_SEGMENTS = {
     "auth", "accounts", "avatar", "classes", "students", "courses",
     "lessons", "files", "resources", "messages", "message-folders", "notebooks",
     "notes", "class-records", "settings", "trash", "health", "assets",
-    "scratch-codes",
+    "scratch-codes", "teachers",
 }
 
 # 动作段（规范 §1.7 登记过理由的一次性动作 / 语义子路径）
@@ -31,7 +31,7 @@ ACTION_SEGMENTS = {
     "login", "logout", "me", "password", "avatar", "preset",
     "upload", "mkdir", "rename", "order", "batch",
     "publish", "publish-status", "restore", "download",
-    "unread-count", "recent-opens",
+    "unread-count", "recent-opens", "presence",
 }
 
 ALLOWED_SEGMENTS = RESOURCE_SEGMENTS | ACTION_SEGMENTS

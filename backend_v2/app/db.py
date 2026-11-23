@@ -69,6 +69,9 @@ _EXTRA_COLUMNS = {
     "assets": [
         ("shareable", "BOOLEAN NOT NULL DEFAULT 0"),   # D34：课程族下载开关
     ],
+    "scratch_submissions": [
+        ("teacher_id", "TEXT"),   # §3.12：学生所选归属老师，列表/下载按它隔离
+    ],
 }
 
 

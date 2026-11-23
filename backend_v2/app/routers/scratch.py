@@ -1,25 +1,28 @@
-"""机位码与学生提交 — 规范 §3.12（匿名学生 → 死库存 → 老师列表/下载）
+"""机位码与学生提交 — 规范 §3.12（匿名学生选老师 → 死库存 → 老师只读自己名下）
 
-两张表：scratch_sessions（token → 三位机位码，24h 静默回收）
-        scratch_submissions（一码一行只留最新，sb3 留磁盘 data_v2/scratch/）
+三张表：scratch_sessions（token → 三位机位码，24h 静默回收）
+        scratch_submissions（一码一行只留最新、记 teacher_id，sb3 留磁盘 data_v2/scratch_submissions/）
+        teacher_presence（老师心跳，30s TTL 在线判定）
 
 学生侧（不登录，机位 token 即身份）：
   POST /api/scratch-codes              注册/续期 → {code, token}（存 localStorage）
-  PUT  /api/scratch-codes/{code}       菜单栏按钮点击提交 sb3（覆盖式）
+  GET  /api/scratch-codes/teachers     在线老师列表（选老师弹框用，匿名可读）
+  PUT  /api/scratch-codes/{code}       菜单栏按钮提交 sb3（multipart file + teacher_id 必填）
 老师侧（登录）：
-  GET  /api/scratch-codes              提交列表（红点轮询同一接口，本机比对 lastSeen）
-  GET  /api/scratch-codes/{code}/download  最新 sb3 字节（新标签页只读打开）
+  GET  /api/scratch-codes              提交列表（仅本人名下；红点轮询同一接口）
+  POST /api/scratch-codes/presence     心跳 upsert last_seen（菜单栏每 5s，§1.7）
+  GET  /api/scratch-codes/{code}/download  最新 sb3 字节（仅本人名下，新标签页打开）
 
 设计要点（2026-11-23 与用户对齐）：
   · 零长连接：学生发、老师读，都是各自主动找公网服务器（NAT 里出外进）
   · 码只是显示名：老师瞄按钮用；身份是 token，拿别人的码提交会被 403
-  · 无教室概念：学生不登录，系统不知道教室；服务器发码保证全局唯一
+  · 选老师隔离：学生提交前弹框选在线老师；列表/下载按 teacher_id 隔离（跨教室互不可见）
   · 码池自愈：24h 静默回收；池见底强踢最久未动的，注册永不卡死
 """
 import re
 from datetime import datetime, timedelta
 
-from fastapi import APIRouter, Depends, File, Header, UploadFile
+from fastapi import APIRouter, Depends, File, Form, Header, UploadFile
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from sqlalchemy import select
@@ -38,7 +41,14 @@ from ..envelope import (
     ApiError,
     ok,
 )
-from ..models import ScratchSession, ScratchSubmission, new_id, now_str
+from ..models import (
+    Account,
+    ScratchSession,
+    ScratchSubmission,
+    TeacherPresence,
+    new_id,
+    now_str,
+)
 from ..security import get_current_account
 
 router = APIRouter(prefix="/api", tags=["scratch-codes"])
@@ -47,6 +57,7 @@ CODE_RE = re.compile(r"^[0-9]{3}$")
 CODE_MIN, CODE_MAX = 100, 999
 SESSION_TTL = timedelta(hours=24)
 EVICT_BATCH = 20          # 码池见底时一次踢掉的最久未动会话数
+ONLINE_TTL_SECONDS = 30   # 老师心跳 5s 一次，>30s 视为离线（选老师列表过滤）
 
 
 class CodeRegister(BaseModel):
@@ -62,7 +73,7 @@ def _check_code(code: str) -> str:
 
 
 def _submission_path(code: str):
-    return config.DATA_ROOT / "scratch" / f"{code}.sb3"
+    return config.DATA_ROOT / "scratch_submissions" / f"{code}.sb3"
 
 
 def _require_staff(account):
@@ -141,6 +152,7 @@ def register_code(payload: CodeRegister, db: DbSession = Depends(get_db)):
 async def submit_code(
     code: str,
     file: UploadFile = File(...),
+    teacher_id: str | None = Form(None),
     db: DbSession = Depends(get_db),
     session: ScratchSession = Depends(get_scratch_session),
 ):
@@ -148,6 +160,12 @@ async def submit_code(
     _check_code(code)
     if session.code != code:
         raise ApiError(E_FORBIDDEN, "机位码不匹配", 403)
+    # 选老师（§3.12 必填）：学生先弹框选在线老师，这里校验账号真实且是老师/管理员
+    if not teacher_id:
+        raise ApiError(E_PARAM_INVALID, "请先选择老师", 400)
+    teacher = db.get(Account, teacher_id)
+    if teacher is None or teacher.role not in ("teacher", "admin"):
+        raise ApiError(E_PARAM_INVALID, "老师不存在或角色不对", 400)
 
     limit = config.UPLOAD_MAX_BYTES
     path = _submission_path(code)
@@ -176,10 +194,12 @@ async def submit_code(
     row = db.get(ScratchSubmission, code)
     if row is None:
         db.add(ScratchSubmission(
-            code=code, size=size, created_at=stamp, updated_at=stamp,
+            code=code, teacher_id=teacher_id, size=size,
+            created_at=stamp, updated_at=stamp,
         ))
     else:
         row.size = size
+        row.teacher_id = teacher_id   # 改选老师：最新份跟着走
         row.updated_at = stamp
     session.last_seen = stamp
     db.commit()
@@ -193,10 +213,12 @@ def list_codes(
     db: DbSession = Depends(get_db),
     account=Depends(get_current_account),
 ):
-    """提交列表（按最新提交倒序）：红点轮询与列表页共用"""
+    """提交列表（按最新提交倒序，仅本人名下）：红点轮询与菜单弹框共用"""
     _require_staff(account)
     rows = db.scalars(
-        select(ScratchSubmission).order_by(ScratchSubmission.updated_at.desc())
+        select(ScratchSubmission)
+        .where(ScratchSubmission.teacher_id == str(account.id))
+        .order_by(ScratchSubmission.updated_at.desc())
     ).all()
     return ok({"items": [
         {
@@ -220,10 +242,46 @@ def download_code(
     _check_code(code)
     row = db.get(ScratchSubmission, code)
     path = _submission_path(code)
-    if row is None or not path.exists():
+    # 归属隔离：码只有三位可枚举，别人名下的一律 404（不泄露存在性）
+    if row is None or row.teacher_id != str(account.id) or not path.exists():
         raise ApiError(E_NOT_FOUND, "该机位暂无提交", 404)
     return FileResponse(
         path,
         media_type="application/octet-stream",
         filename=f"{code}.sb3",
     )
+
+
+@router.post("/scratch-codes/presence")
+def touch_presence(
+    account=Depends(get_current_account),
+    db: DbSession = Depends(get_db),
+):
+    """老师心跳：upsert 本人 last_seen（打开 Scratch 后菜单栏每 5s 一次，§1.7 动作端点）"""
+    _require_staff(account)
+    stamp = now_str()
+    row = db.get(TeacherPresence, str(account.id))
+    if row is None:
+        db.add(TeacherPresence(teacher_id=str(account.id), last_seen=stamp))
+    else:
+        row.last_seen = stamp
+    db.commit()
+    return ok({"last_seen": stamp})
+
+
+@router.get("/scratch-codes/teachers")
+def online_teachers(db: DbSession = Depends(get_db)):
+    """在线老师列表（匿名可读）：30s 内有心跳的 {id, username}，学生提交前选老师"""
+    cutoff = (
+        datetime.now() - timedelta(seconds=ONLINE_TTL_SECONDS)
+    ).strftime("%Y-%m-%d %H:%M:%S")
+    rows = db.execute(
+        select(Account, TeacherPresence.last_seen)
+        .join(TeacherPresence, Account.id == TeacherPresence.teacher_id)
+        .where(TeacherPresence.last_seen >= cutoff)
+        .where(Account.role.in_(("teacher", "admin")))
+        .order_by(Account.username)
+    ).all()
+    return ok({"items": [
+        {"id": str(a.id), "username": a.username} for a, _ in rows
+    ]})
