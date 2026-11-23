@@ -127313,15 +127313,19 @@ const fmtNow = () => {
 class MenuBar extends react__WEBPACK_IMPORTED_MODULE_5__.Component {
   constructor(props) {
     super(props);
-    lodash_bindall__WEBPACK_IMPORTED_MODULE_3___default()(this, ["handleClickNew", "handleClickRemix", "handleClickSave", "handleClickSaveAsCopy", "handleClickSeeCommunity", "handleClickShare", "handleSetMode", "handleKeyPress", "handleRestoreOption", "getSaveToComputerHandler", "restoreOptionMessage", "handleToggleScratchCatMenu", "handleCloseScratchCatMenu", "handleGenerateBlockNumbers", "handleToggleBrowserFullscreen", "handleFullscreenChange", "handleToggleSketchPad", "handleToggleBlockWhitelist", "handlePollSubmissions", "handleOpenStudentWorks"]);
+    lodash_bindall__WEBPACK_IMPORTED_MODULE_3___default()(this, ["handleClickNew", "handleClickRemix", "handleClickSave", "handleClickSaveAsCopy", "handleClickSeeCommunity", "handleClickShare", "handleSetMode", "handleKeyPress", "handleRestoreOption", "getSaveToComputerHandler", "restoreOptionMessage", "handleToggleScratchCatMenu", "handleCloseScratchCatMenu", "handleGenerateBlockNumbers", "handleToggleBrowserFullscreen", "handleFullscreenChange", "handleToggleSketchPad", "handleToggleBlockWhitelist", "handlePollSubmissions", "handleOpenStudentWorks", "handlePickWork", "handleClosePickList"]);
     this.state = {
       scratchCatMenuOpen: false,
       showLineNumbers: false,
       showBlockWhitelist: false,
       isBrowserFullscreen: false,
-      newSubs: 0 // 未读学生提交数（红点）
+      newSubs: 0,
+      // 未读学生提交数（红点）
+      pickList: null // 多份提交时的选择框数据（null=关）
     };
     this._dead = false;
+    this._latestCode = null; // 轮询缓存：最新一份 code
+    this._latestItems = null; // 轮询缓存：完整列表（菜单三分支用）
   }
   componentDidMount() {
     document.addEventListener("keydown", this.handleKeyPress);
@@ -127338,19 +127342,26 @@ class MenuBar extends react__WEBPACK_IMPORTED_MODULE_5__.Component {
     this._dead = true;
   }
 
-  /** 轮询未读提交数：比本机 scratch_last_seen 新的有几条；顺带缓存最新 code */
+  /** 轮询未读提交数：比本机 scratch_last_seen 新的有几条；顺带心跳 + 缓存列表 */
   handlePollSubmissions() {
     if (!isTeacherOrAdmin()) return;
     const token = localStorage.getItem("auth_token");
     if (!token) return;
+    const auth = {
+      Authorization: "Bearer ".concat(token)
+    };
+    // 心跳：让学生的“选老师”列表能看到我（fire-and-forget，5s 一次，§3.12）
+    fetch("/api/scratch-codes/presence", {
+      method: "POST",
+      headers: auth
+    }).catch(() => {});
     fetch("/api/scratch-codes?t=".concat(Date.now()), {
-      headers: {
-        Authorization: "Bearer ".concat(token)
-      }
+      headers: auth
     }).then(r => r.ok ? r.json() : null).then(body => {
       if (this._dead) return;
       const items = body && body.data && body.data.items || [];
-      // 列表按 updated_at 倒序，第一条即最新（点「学生作品」同步开窗用）
+      // 列表按 updated_at 倒序；缓存整份给菜单“三分支”用
+      this._latestItems = items;
       this._latestCode = items.length ? items[0].code : null;
       const lastSeen = localStorage.getItem("scratch_last_seen") || "";
       const unseen = items.filter(i => i.updated_at > lastSeen).length;
@@ -127365,24 +127376,117 @@ class MenuBar extends react__WEBPACK_IMPORTED_MODULE_5__.Component {
   }
 
   /**
-   * 学生作品：新标签页载入最新一份提交（完整 GUI ?code=），并标已读。
-   * 用轮询缓存的 code 同步开窗——window.open 在用户手势（mousedown）内调用，
-   * 不走 fetch 异步间隙，不会被弹窗拦截器拦。
+   * 学生作品（§3.12 菜单打开分支）：0 份提示、1 份直开、≥2 份弹框任选。
+   * 开窗用轮询缓存的 code 同步调——window.open 在用户手势（mousedown）内，不被弹窗拦截。
    */
   handleOpenStudentWorks() {
     this.handleCloseScratchCatMenu();
-    const code = this._latestCode;
-    if (!code) {
+    const items = this._latestItems;
+    if (!items) {
       // 首轮轮询还没回来（页面刚开）：提示稍后再点
       alert("提交列表加载中，请稍后再试");
       return;
     }
-    // 点开即已读（与看板列表页同一语义、同一键）
+    if (!items.length) {
+      alert("还没有学生提交");
+      return;
+    }
+    if (items.length === 1) {
+      this._openWork(items[0].code);
+      return;
+    }
+    this.setState({
+      pickList: items
+    });
+  }
+
+  /** 点开即已读（红点同键）+ 新标签页载入完整 GUI */
+  _openWork(code) {
     localStorage.setItem("scratch_last_seen", fmtNow());
     this.setState({
       newSubs: 0
     });
     window.open("/Scratch/index.html?code=".concat(encodeURIComponent(code)), "_blank");
+  }
+  handlePickWork(code) {
+    this.setState({
+      pickList: null
+    });
+    this._openWork(code);
+  }
+  handleClosePickList() {
+    this.setState({
+      pickList: null
+    });
+  }
+
+  /** 多份提交选择框：机位 + 最新提交时间，点一条开新页 */
+  renderPickList() {
+    const items = this.state.pickList;
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
+      onClick: this.handleClosePickList,
+      style: {
+        position: "fixed",
+        top: 0,
+        right: 0,
+        bottom: 0,
+        left: 0,
+        zIndex: 4000,
+        background: "rgba(0,0,0,0.35)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center"
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
+      onClick: e => e.stopPropagation(),
+      style: {
+        background: "#fff",
+        borderRadius: "0.5rem",
+        padding: "1rem 1.25rem",
+        minWidth: "20rem",
+        maxHeight: "60vh",
+        overflowY: "auto",
+        boxShadow: "0 8px 32px rgba(0,0,0,0.25)",
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
+      style: {
+        fontSize: "0.875rem",
+        fontWeight: "bold",
+        color: "#575E75",
+        marginBottom: "0.75rem"
+      }
+    }, "\u9009\u62E9\u8981\u67E5\u770B\u7684\u5B66\u751F\u4F5C\u54C1"), items.map(it => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
+      key: it.code,
+      onClick: () => this.handlePickWork(it.code),
+      style: {
+        display: "flex",
+        justifyContent: "space-between",
+        gap: "1rem",
+        padding: "0.5rem 0.75rem",
+        marginBottom: "0.25rem",
+        borderRadius: "0.375rem",
+        cursor: "pointer",
+        background: "#F0F1F5",
+        color: "#575E75",
+        fontSize: "0.875rem",
+        fontWeight: "bold"
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("span", null, "\u673A\u4F4D ", it.code), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("span", {
+      style: {
+        color: "#8590A6",
+        fontWeight: "normal"
+      }
+    }, it.updated_at))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("div", {
+      onClick: this.handleClosePickList,
+      style: {
+        marginTop: "0.5rem",
+        textAlign: "center",
+        cursor: "pointer",
+        color: "#8590A6",
+        fontSize: "0.75rem"
+      }
+    }, "\u53D6\u6D88")));
   }
   handleClickNew() {
     // if the project is dirty, and user owns the project, we will autosave.
@@ -127962,7 +128066,7 @@ class MenuBar extends react__WEBPACK_IMPORTED_MODULE_5__.Component {
       onMouseDown: this.handleOpenStudentWorks
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_5__.createElement("span", {
       className: _menu_bar_css__WEBPACK_IMPORTED_MODULE_34__["default"].inactive
-    }, "✓"), " 学生作品"))))) : [])), aboutButton);
+    }, "✓"), " 学生作品"))))) : [])), aboutButton, this.state.pickList && this.renderPickList());
   }
 }
 MenuBar.propTypes = {
@@ -139155,10 +139259,12 @@ const BASE_STYLE = {
 class ScratchSubmitBadge extends react__WEBPACK_IMPORTED_MODULE_1__.Component {
   constructor(props) {
     super(props);
-    lodash_bindall__WEBPACK_IMPORTED_MODULE_0___default()(this, ["handleClick"]);
+    lodash_bindall__WEBPACK_IMPORTED_MODULE_0___default()(this, ["handleClick", "handlePickTeacher", "handleCancelPick"]);
     this.state = {
       code: null,
-      status: "loading" // loading | ready | sending | done | error
+      status: "loading",
+      // loading | ready | picking | sending | done | error
+      teachers: [] // 在线老师列表（picking 弹框用）
     };
     this._dead = false;
     this._resetTimer = null;
@@ -139214,7 +139320,7 @@ class ScratchSubmitBadge extends react__WEBPACK_IMPORTED_MODULE_1__.Component {
       }
     })();
   }
-  send(code) {
+  send(code, teacherId) {
     var _this2 = this;
     return _asyncToGenerator(function* () {
       try {
@@ -139223,6 +139329,7 @@ class ScratchSubmitBadge extends react__WEBPACK_IMPORTED_MODULE_1__.Component {
           var _ref = _asyncToGenerator(function* (token) {
             const fd = new FormData();
             fd.append("file", blob, "project.sb3");
+            fd.append("teacher_id", teacherId); // §3.12 必填：学生所选老师
             return fetch("".concat(API, "/").concat(encodeURIComponent(code)), {
               method: "PUT",
               headers: token ? {
@@ -139265,7 +139372,7 @@ class ScratchSubmitBadge extends react__WEBPACK_IMPORTED_MODULE_1__.Component {
         status,
         code
       } = _this3.state;
-      if (status === "sending" || status === "loading") return;
+      if (status === "sending" || status === "loading" || status === "picking") return;
       if (status === "error" && !code) {
         // 注册失败：点击重试
         _this3.setState({
@@ -139275,41 +139382,143 @@ class ScratchSubmitBadge extends react__WEBPACK_IMPORTED_MODULE_1__.Component {
         return;
       }
       if (status !== "ready") return;
+
+      // 第一步：拉在线老师弹框选（哪怕只有 1 位也弹——学生明确交给谁，§3.12）
       _this3.setState({
-        status: "sending"
+        status: "picking"
       });
-      const ok = yield _this3.send(code);
-      if (ok) {
+      try {
+        const res = yield fetch("".concat(API, "/teachers?t=").concat(Date.now()));
+        const body = yield res.json();
+        const items = body && body.data && body.data.items || [];
+        if (_this3._dead) return;
+        if (!items.length) {
+          _this3.setState({
+            status: "ready"
+          });
+          alert("当前没有在线老师，请等老师打开 Scratch 再提交");
+          return;
+        }
         _this3.setState({
-          status: "done"
+          teachers: items
         });
-        _this3._scheduleReset("ready", 2000);
-      } else {
+      } catch (err) {
+        if (_this3._dead) return;
         _this3.setState({
-          status: "error"
+          status: "ready"
         });
-        _this3._scheduleReset("ready", 2500);
+        alert("获取在线老师失败，请重试");
       }
     })();
+  }
+
+  /** 弹框里点某位老师 → 带着 teacher_id 提交 */
+  handlePickTeacher(teacherId) {
+    var _this4 = this;
+    return _asyncToGenerator(function* () {
+      const {
+        status,
+        code
+      } = _this4.state;
+      if (status !== "picking" || !code) return;
+      _this4.setState({
+        status: "sending",
+        teachers: []
+      });
+      const ok = yield _this4.send(code, teacherId);
+      if (_this4._dead) return;
+      if (ok) {
+        _this4.setState({
+          status: "done"
+        });
+        _this4._scheduleReset("ready", 2000);
+      } else {
+        _this4.setState({
+          status: "error"
+        });
+        _this4._scheduleReset("ready", 2500);
+      }
+    })();
+  }
+  handleCancelPick() {
+    if (this.state.status !== "picking") return;
+    this.setState({
+      status: "ready",
+      teachers: []
+    });
   }
   render() {
     const {
       status,
-      code
+      code,
+      teachers
     } = this.state;
     let text = "…";
-    if (status === "ready" && code) text = code;else if (status === "sending") text = "提交中…";else if (status === "done") text = "✓";else if (status === "error") text = code ? "✗ 提交失败，点此重试" : "✗ 连接失败，点此重试";
+    if (status === "ready" && code) text = code;else if (status === "picking") text = "选择老师…";else if (status === "sending") text = "提交中…";else if (status === "done") text = "✓";else if (status === "error") text = code ? "✗ 提交失败，点此重试" : "✗ 连接失败，点此重试";
     const clickable = status === "ready" || status === "error";
     const color = status === "error" ? "#FF6680" : status === "done" ? "#4CBF56" : BASE_STYLE.color;
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("div", {
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(react__WEBPACK_IMPORTED_MODULE_1__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("div", {
       onClick: this.handleClick,
       title: "\u70B9\u51FB\u628A\u5F53\u524D\u4EE3\u7801\u4EA4\u7ED9\u8001\u5E08\u67E5\u770B",
       style: _objectSpread(_objectSpread({}, BASE_STYLE), {}, {
         color,
         cursor: clickable ? "pointer" : "default",
-        opacity: status === "sending" ? 0.75 : 1
+        opacity: status === "sending" || status === "picking" ? 0.75 : 1
       })
-    }, text);
+    }, text), status === "picking" && teachers.length > 0 && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("div", {
+      onClick: this.handleCancelPick,
+      style: {
+        position: "fixed",
+        top: 0,
+        right: 0,
+        bottom: 0,
+        left: 0,
+        zIndex: 4000,
+        background: "rgba(0,0,0,0.35)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center"
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("div", {
+      onClick: e => e.stopPropagation(),
+      style: {
+        background: "#fff",
+        borderRadius: "0.5rem",
+        padding: "1rem 1.25rem",
+        minWidth: "16rem",
+        boxShadow: "0 8px 32px rgba(0,0,0,0.25)",
+        fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("div", {
+      style: {
+        fontSize: "0.875rem",
+        fontWeight: "bold",
+        color: "#575E75",
+        marginBottom: "0.75rem"
+      }
+    }, "\u9009\u62E9\u8981\u4EA4\u7ED9\u54EA\u4F4D\u8001\u5E08"), teachers.map(t => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("div", {
+      key: t.id,
+      onClick: () => this.handlePickTeacher(t.id),
+      style: {
+        padding: "0.5rem 0.75rem",
+        marginBottom: "0.25rem",
+        borderRadius: "0.375rem",
+        cursor: "pointer",
+        background: "#F0F1F5",
+        color: "#575E75",
+        fontSize: "0.875rem",
+        fontWeight: "bold"
+      }
+    }, t.username)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("div", {
+      onClick: this.handleCancelPick,
+      style: {
+        marginTop: "0.5rem",
+        textAlign: "center",
+        cursor: "pointer",
+        color: "#8590A6",
+        fontSize: "0.75rem"
+      }
+    }, "\u53D6\u6D88"))));
   }
 }
 ScratchSubmitBadge.propTypes = {
