@@ -1,4 +1,4 @@
-"""数据表：14 张表各长什么样（V2 结构化数据全部入库，大文件留磁盘）
+"""数据表：16 张表各长什么样（V2 结构化数据全部入库，大文件留磁盘）
 
 本文件包含（按业务分组）：
   ┌─────────┬──────────────────────────────────────────────┐
@@ -15,6 +15,9 @@
   │ 其他     │ class_records 课堂记录 / trash 统一回收站       │
   └─────────┴──────────────────────────────────────────────┘
   只存"信息"（文字/数字），.sb3、课件等文件本体仍在磁盘，库里最多记路径。
+
+  另有两组（2026-11-23 机位码功能）：scratch_sessions 机位码会话 /
+  scratch_submissions 学生提交（一码一行只留最新，sb3 留磁盘）。
 
   另有两个小工具：new_id() 生成 12 位随机 id，now_str() 生成当前时间串。
 
@@ -210,3 +213,23 @@ class Trash(Base):
     payload: Mapped[dict] = mapped_column(JSON, default=dict)  # 恢复所需快照
     disk_path: Mapped[str] = mapped_column(String(500), default="")  # 内容类被移动的目录
     deleted_at: Mapped[str] = mapped_column(String(19), default=now_str)
+
+
+class ScratchSession(Base):
+    """机位会话：学生打开 Scratch 匿名注册，token 换一个 100~999 的三位机位码"""
+    __tablename__ = "scratch_sessions"
+
+    token: Mapped[str] = mapped_column(String(32), primary_key=True)
+    code: Mapped[str] = mapped_column(String(3), unique=True, index=True)  # 100~999
+    created_at: Mapped[str] = mapped_column(String(19), default=now_str)
+    last_seen: Mapped[str] = mapped_column(String(19), default=now_str)    # 注册/提交时刷新；24h 静默回收
+
+
+class ScratchSubmission(Base):
+    """学生提交（死库存）：一码一行只留最新；sb3 本体在 data_v2/scratch/{code}.sb3"""
+    __tablename__ = "scratch_submissions"
+
+    code: Mapped[str] = mapped_column(String(3), primary_key=True)
+    size: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[str] = mapped_column(String(19), default=now_str)
+    updated_at: Mapped[str] = mapped_column(String(19), default=now_str)

@@ -27,7 +27,7 @@ from app import backup, config
 from app.db import SessionLocal, init_db
 from app.envelope import install_error_handlers, ok
 from app.models import Account, new_id
-from app.routers import accounts, assets, auth, class_records, classes, messages, notes, settings, trash
+from app.routers import accounts, assets, auth, class_records, classes, messages, notes, scratch, settings, trash
 from app.security import hash_password
 
 logging.basicConfig(
@@ -95,6 +95,7 @@ app.include_router(notes.router)
 app.include_router(class_records.router)
 app.include_router(settings.router)
 app.include_router(trash.router)
+app.include_router(scratch.router)
 
 
 @app.get("/api/health", tags=["health"])

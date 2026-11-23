@@ -370,6 +370,20 @@ trash(
 | DELETE | `/api/trash/{id}` | 彻底删除（含磁盘目录）——**仅内容类（班级/课程/资料）；账号条目只可恢复，不提供彻底删** | admin |
 | DELETE | `/api/trash` | 清空 | admin |
 
+### 3.12 机位码与学生提交（scratch-codes · 2026-11-23）
+
+> **落库两表**：`scratch_sessions`（token → 三位机位码，**匿名、无教室概念**，24h 静默回收）、`scratch_submissions`（一码一行**只留最新**，sb3 本体在磁盘 `data_v2/scratch/{code}.sb3`）。
+> **死库存**：学生点右上角机位码角标 → sb3 快照进库；老师随时读库存——**双方都是一次性 HTTP、零长连接**（NAT 里出外进，服务器不需要主动找学生），学生关页面不影响查看。
+> **红点**：老师端轮询列表 + 本机 localStorage 记 lastSeen（同邮箱 5s 轮询套路），后端不存已读态——每台老师机器各记各的。
+> **身份**：机位 token（注册时发）≠ 账号 token；码只是显示名，提交必须 token 与码绑定，拿别人的码提交 403。
+
+| 方法 | 路径 | 功能 | 权限 |
+|---|---|---|---|
+| POST | `/api/scratch-codes` | 注册/续期机位码：带旧 token 原样续期（刷新不换码），否则从空闲池发 100~999（服务器发放、全局不撞号）→ `{code, token}` | 匿名 |
+| PUT | `/api/scratch-codes/{code}` | 提交 sb3（multipart `file`，Bearer=机位 token；覆盖式只留最新；流式落盘 + 同步行） | 机位 token |
+| GET | `/api/scratch-codes` | 提交列表：`{code, size, created_at, updated_at}` 按最新提交倒序（红点轮询与列表页共用） | teacher / admin |
+| GET | `/api/scratch-codes/{code}/download` | 最新 sb3 字节（`{code}.sb3`，新标签页只读打开；后端永不解析——D14） | teacher / admin |
+
 ---
 
 ## 4. 权限矩阵（沿用 V1 角色模型）
