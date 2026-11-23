@@ -136092,8 +136092,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! prop-types */ "./node_modules/prop-types/index.js");
-/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_24___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_24__);
+/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! prop-types */ "./node_modules/prop-types/index.js");
+/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_25___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_25__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
 /* harmony import */ var redux__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! redux */ "./node_modules/redux/es/index.js");
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
@@ -136118,12 +136118,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _lib_cloud_manager_hoc_jsx__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../lib/cloud-manager-hoc.jsx */ "./src/lib/cloud-manager-hoc.jsx");
 /* harmony import */ var _lib_system_preferences_hoc_jsx__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../lib/system-preferences-hoc.jsx */ "./src/lib/system-preferences-hoc.jsx");
 /* harmony import */ var _components_gui_gui_jsx__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../components/gui/gui.jsx */ "./src/components/gui/gui.jsx");
-/* harmony import */ var _lib_isScratchDesktop_js__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../lib/isScratchDesktop.js */ "./src/lib/isScratchDesktop.js");
-/* harmony import */ var _components_menu_bar_icon_preview_svg__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../components/menu-bar/icon--preview.svg */ "./src/components/menu-bar/icon--preview.svg");
+/* harmony import */ var _scratch_submit_badge_jsx__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ./scratch-submit-badge.jsx */ "./src/containers/scratch-submit-badge.jsx");
+/* harmony import */ var _lib_isScratchDesktop_js__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../lib/isScratchDesktop.js */ "./src/lib/isScratchDesktop.js");
+/* harmony import */ var _components_menu_bar_icon_preview_svg__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ../components/menu-bar/icon--preview.svg */ "./src/components/menu-bar/icon--preview.svg");
 const _excluded = ["assetHost", "cloudHost", "error", "isError", "isScratchDesktop", "isShowingProject", "onProjectLoaded", "onStorageInit", "onUpdateProjectId", "onVmInit", "projectHost", "projectId", "children", "fetchingProject", "isLoading", "loadingStateVisible"];
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var s = Object.getOwnPropertySymbols(e); for (r = 0; r < s.length; r++) o = s[r], t.includes(o) || {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (e.includes(n)) continue; t[n] = r[n]; } return t; }
+
 
 
 
@@ -136165,7 +136167,7 @@ const setProjectIdMetadata = projectId => {
 };
 class GUI extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
   componentDidMount() {
-    (0,_lib_isScratchDesktop_js__WEBPACK_IMPORTED_MODULE_22__.setIsScratchDesktop)(this.props.isScratchDesktop);
+    (0,_lib_isScratchDesktop_js__WEBPACK_IMPORTED_MODULE_23__.setIsScratchDesktop)(this.props.isScratchDesktop);
     this.props.onStorageInit(_lib_storage__WEBPACK_IMPORTED_MODULE_16__["default"]);
     this.props.onVmInit(this.props.vm);
     setProjectIdMetadata(this.props.projectId);
@@ -136182,6 +136184,7 @@ class GUI extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     const urlParams = new URLSearchParams(window.location.search);
     const fileUrl = urlParams.get("file");
     const folderUrl = urlParams.get("folder");
+    const codeParam = urlParams.get("code");
 
     // Handle folder-based course loading
     if (folderUrl) {
@@ -136245,6 +136248,29 @@ class GUI extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
         alert("加载素材出错：" + err);
         if (loadingDiv) loadingDiv.style.display = "none";
       });
+    } else if (codeParam) {
+      // 机位码查看页（老师新标签页）：拉服务器上的最新提交，只读讲解
+      if (loadingText) loadingText.textContent = "正在加载学生代码...";
+      const viewerToken = localStorage.getItem("auth_token");
+      fetch("/api/scratch-codes/".concat(encodeURIComponent(codeParam), "/download"), {
+        headers: viewerToken ? {
+          Authorization: "Bearer ".concat(viewerToken)
+        } : {}
+      }).then(response => {
+        if (response.status === 401) {
+          throw new Error("请先登录老师账号再查看");
+        }
+        if (!response.ok) {
+          throw new Error("\u8BE5\u673A\u4F4D\u6682\u65E0\u63D0\u4EA4\u6216\u52A0\u8F7D\u5931\u8D25\uFF08".concat(response.status, "\uFF09"));
+        }
+        return response.arrayBuffer();
+      }).then(buffer => this.props.vm.loadProject(buffer)).then(() => {
+        console.log("学生代码加载成功！");
+        if (loadingDiv) loadingDiv.style.display = "none";
+      }).catch(err => {
+        alert("加载学生代码失败：" + err.message);
+        if (loadingDiv) loadingDiv.style.display = "none";
+      });
     } else {
       if (loadingDiv) loadingDiv.style.display = "none";
     }
@@ -136261,7 +136287,7 @@ class GUI extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       }
       const btn = document.createElement("div");
       btn.id = "preview-btn";
-      btn.innerHTML = '<img src="' + _components_menu_bar_icon_preview_svg__WEBPACK_IMPORTED_MODULE_23__ + '" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;" />示例';
+      btn.innerHTML = '<img src="' + _components_menu_bar_icon_preview_svg__WEBPACK_IMPORTED_MODULE_24__ + '" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;" />示例';
       btn.title = "预览完整项目效果";
       btn.className = fullscreenDiv.className;
       btn.addEventListener("click", () => {
@@ -136558,30 +136584,49 @@ class GUI extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
       componentProps = _objectWithoutProperties(_this$props, _excluded);
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_gui_gui_jsx__WEBPACK_IMPORTED_MODULE_21__["default"], _extends({
       loading: fetchingProject || isLoading || loadingStateVisible
-    }, componentProps), children);
+    }, componentProps), children, this.renderSubmitBadge());
+  }
+
+  /**
+   * 机位码角标只出现在学生编辑页：
+   * 查看页（?code=）、播放器、老师/管理员的编辑器都不显示。
+   */
+  renderSubmitBadge() {
+    if (this.props.isPlayerOnly) return null;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("code")) return null;
+    let role = "guest";
+    try {
+      const rawUser = localStorage.getItem("user");
+      role = rawUser && JSON.parse(rawUser).role || "guest";
+    } catch (e) {
+      role = "guest";
+    }
+    if (role === "teacher" || role === "admin") return null;
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_scratch_submit_badge_jsx__WEBPACK_IMPORTED_MODULE_22__["default"], null);
   }
 }
 GUI.propTypes = {
-  assetHost: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().string),
-  children: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().node),
-  cloudHost: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().string),
-  error: prop_types__WEBPACK_IMPORTED_MODULE_24___default().oneOfType([(prop_types__WEBPACK_IMPORTED_MODULE_24___default().object), (prop_types__WEBPACK_IMPORTED_MODULE_24___default().string)]),
-  fetchingProject: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().bool),
-  isError: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().bool),
-  isLoading: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().bool),
-  isScratchDesktop: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().bool),
-  isShowingProject: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().bool),
-  isTotallyNormal: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().bool),
-  loadingStateVisible: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().bool),
-  onProjectLoaded: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().func),
-  onSeeCommunity: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().func),
-  onStorageInit: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().func),
-  onUpdateProjectId: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().func),
-  onVmInit: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().func),
-  projectHost: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().string),
-  projectId: prop_types__WEBPACK_IMPORTED_MODULE_24___default().oneOfType([(prop_types__WEBPACK_IMPORTED_MODULE_24___default().string), (prop_types__WEBPACK_IMPORTED_MODULE_24___default().number)]),
-  telemetryModalVisible: (prop_types__WEBPACK_IMPORTED_MODULE_24___default().bool),
-  vm: prop_types__WEBPACK_IMPORTED_MODULE_24___default().instanceOf((scratch_vm__WEBPACK_IMPORTED_MODULE_4___default())).isRequired
+  assetHost: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().string),
+  children: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().node),
+  cloudHost: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().string),
+  error: prop_types__WEBPACK_IMPORTED_MODULE_25___default().oneOfType([(prop_types__WEBPACK_IMPORTED_MODULE_25___default().object), (prop_types__WEBPACK_IMPORTED_MODULE_25___default().string)]),
+  fetchingProject: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().bool),
+  isError: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().bool),
+  isLoading: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().bool),
+  isScratchDesktop: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().bool),
+  isShowingProject: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().bool),
+  isTotallyNormal: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().bool),
+  loadingStateVisible: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().bool),
+  onProjectLoaded: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().func),
+  onSeeCommunity: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().func),
+  onStorageInit: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().func),
+  onUpdateProjectId: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().func),
+  onVmInit: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().func),
+  projectHost: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().string),
+  projectId: prop_types__WEBPACK_IMPORTED_MODULE_25___default().oneOfType([(prop_types__WEBPACK_IMPORTED_MODULE_25___default().string), (prop_types__WEBPACK_IMPORTED_MODULE_25___default().number)]),
+  telemetryModalVisible: (prop_types__WEBPACK_IMPORTED_MODULE_25___default().bool),
+  vm: prop_types__WEBPACK_IMPORTED_MODULE_25___default().instanceOf((scratch_vm__WEBPACK_IMPORTED_MODULE_4___default())).isRequired
 };
 GUI.defaultProps = {
   isScratchDesktop: false,
@@ -138978,6 +139023,229 @@ ScanningStep.propTypes = {
   vm: prop_types__WEBPACK_IMPORTED_MODULE_4___default().instanceOf((scratch_vm__WEBPACK_IMPORTED_MODULE_3___default())).isRequired
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ScanningStep);
+
+/***/ }),
+
+/***/ "./src/containers/scratch-submit-badge.jsx":
+/*!*************************************************!*\
+  !*** ./src/containers/scratch-submit-badge.jsx ***!
+  \*************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var lodash_bindall__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lodash.bindall */ "./node_modules/lodash.bindall/index.js");
+/* harmony import */ var lodash_bindall__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_bindall__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! prop-types */ "./node_modules/prop-types/index.js");
+/* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(prop_types__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+
+
+
+
+
+/**
+ * 机位码角标（学生编辑页右上角）：
+ *  挂载时向后端注册/续期机位码并显示；点击 = 把当前 sb3 交给老师（死库存）。
+ *  token 存 localStorage（scratch_session_token），刷新不换码；
+ *  提交 401（会话被回收）→ 自动重注册换码再交一次。
+ */
+
+const TOKEN_KEY = "scratch_session_token";
+const API = "/api/scratch-codes";
+const BASE_STYLE = {
+  position: "fixed",
+  top: "60px",
+  right: "12px",
+  zIndex: 3000,
+  padding: "6px 14px",
+  borderRadius: "999px",
+  background: "rgba(77, 101, 214, 0.95)",
+  color: "#fff",
+  fontSize: "14px",
+  fontWeight: "bold",
+  fontFamily: "Helvetica Neue, Helvetica, Arial, sans-serif",
+  boxShadow: "0 2px 8px rgba(0, 0, 0, 0.25)",
+  userSelect: "none",
+  letterSpacing: "0.5px"
+};
+class ScratchSubmitBadge extends react__WEBPACK_IMPORTED_MODULE_1__.Component {
+  constructor(props) {
+    super(props);
+    lodash_bindall__WEBPACK_IMPORTED_MODULE_0___default()(this, ["handleClick"]);
+    this.state = {
+      code: null,
+      status: "loading" // loading | ready | sending | done | error
+    };
+    this._dead = false;
+    this._resetTimer = null;
+  }
+  componentDidMount() {
+    this.register();
+  }
+  componentWillUnmount() {
+    this._dead = true;
+    if (this._resetTimer) clearTimeout(this._resetTimer);
+  }
+  _scheduleReset(status, delay) {
+    if (this._resetTimer) clearTimeout(this._resetTimer);
+    this._resetTimer = setTimeout(() => {
+      if (!this._dead) this.setState({
+        status
+      });
+    }, delay);
+  }
+
+  /** 注册/续期机位码；返回 {code, token} 或 null */
+  register() {
+    var _this = this;
+    return _asyncToGenerator(function* () {
+      const saved = localStorage.getItem(TOKEN_KEY);
+      try {
+        const res = yield fetch(API, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(saved ? {
+            token: saved
+          } : {})
+        });
+        const body = yield res.json();
+        if (body && body.code === 0) {
+          localStorage.setItem(TOKEN_KEY, body.data.token);
+          if (!_this._dead) {
+            _this.setState({
+              code: body.data.code,
+              status: "ready"
+            });
+          }
+          return body.data;
+        }
+        throw new Error(body && body.msg || "注册失败");
+      } catch (err) {
+        if (!_this._dead) _this.setState({
+          status: "error"
+        });
+        return null;
+      }
+    })();
+  }
+  send(code) {
+    var _this2 = this;
+    return _asyncToGenerator(function* () {
+      try {
+        const blob = yield _this2.props.saveProjectSb3();
+        const put = /*#__PURE__*/function () {
+          var _ref = _asyncToGenerator(function* (token) {
+            const fd = new FormData();
+            fd.append("file", blob, "project.sb3");
+            return fetch("".concat(API, "/").concat(encodeURIComponent(code)), {
+              method: "PUT",
+              headers: token ? {
+                Authorization: "Bearer ".concat(token)
+              } : {},
+              body: fd
+            });
+          });
+          return function put(_x) {
+            return _ref.apply(this, arguments);
+          };
+        }();
+        let token = localStorage.getItem(TOKEN_KEY);
+        let res = yield put(token);
+        if (res.status === 401) {
+          // 机位会话失效（超时被回收）→ 重新注册换码，再交一次
+          const fresh = yield _this2.register();
+          if (!fresh) return false;
+          res = yield put(fresh.token);
+        }
+        const body = yield res.json().catch(() => null);
+        if (body && body.code === 0) {
+          if (!_this2._dead && body.data.code !== _this2.state.code) {
+            _this2.setState({
+              code: body.data.code
+            });
+          }
+          return true;
+        }
+        return false;
+      } catch (err) {
+        return false;
+      }
+    })();
+  }
+  handleClick() {
+    var _this3 = this;
+    return _asyncToGenerator(function* () {
+      const {
+        status,
+        code
+      } = _this3.state;
+      if (status === "sending" || status === "loading") return;
+      if (status === "error" && !code) {
+        // 注册失败：点击重试
+        _this3.setState({
+          status: "loading"
+        });
+        yield _this3.register();
+        return;
+      }
+      if (status !== "ready") return;
+      _this3.setState({
+        status: "sending"
+      });
+      const ok = yield _this3.send(code);
+      if (ok) {
+        _this3.setState({
+          status: "done"
+        });
+        _this3._scheduleReset("ready", 2000);
+      } else {
+        _this3.setState({
+          status: "error"
+        });
+        _this3._scheduleReset("ready", 2500);
+      }
+    })();
+  }
+  render() {
+    const {
+      status,
+      code
+    } = this.state;
+    let text = "机位 …";
+    if (status === "ready" && code) text = "\u673A\u4F4D ".concat(code);else if (status === "sending") text = "提交中…";else if (status === "done") text = "✓ 已交给老师";else if (status === "error") text = code ? "✗ 提交失败，点此重试" : "✗ 连接失败，点此重试";
+    const clickable = status === "ready" || status === "error";
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("div", {
+      onClick: this.handleClick,
+      title: "\u70B9\u51FB\u628A\u5F53\u524D\u4EE3\u7801\u4EA4\u7ED9\u8001\u5E08\u67E5\u770B",
+      style: _objectSpread(_objectSpread({}, BASE_STYLE), {}, {
+        cursor: clickable ? "pointer" : "default",
+        opacity: status === "sending" ? 0.7 : 1,
+        background: status === "error" ? "rgba(219, 39, 119, 0.95)" : status === "done" ? "rgba(22, 163, 74, 0.95)" : BASE_STYLE.background
+      })
+    }, text);
+  }
+}
+ScratchSubmitBadge.propTypes = {
+  saveProjectSb3: (prop_types__WEBPACK_IMPORTED_MODULE_3___default().func)
+};
+const mapStateToProps = state => ({
+  saveProjectSb3: state.scratchGui.vm.saveProjectSb3.bind(state.scratchGui.vm)
+});
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,react_redux__WEBPACK_IMPORTED_MODULE_2__.connect)(mapStateToProps, () => ({}))(ScratchSubmitBadge));
 
 /***/ }),
 
