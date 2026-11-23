@@ -56,7 +56,7 @@
 | `routers/class_records.py` | 课堂记录 | M3 |
 | `routers/settings.py` | 用户设置 | M3 |
 | `routers/trash.py` | 统一回收站 | M4 |
-| `routers/scratch.py` | 机位码与学生提交：学生匿名注册码点角标交 sb3（死库存），老师列表/下载 | 增量 |
+| `routers/scratch.py` | 机位码与学生提交：学生匿名注册码点菜单栏按钮交 sb3（死库存），老师列表/下载 | 增量 |
 | `filetree.py` | 文件树 service：列/传/下/建/改/删/排序 + zip 打包，`files.py` 的唯一业务调用方 | M2 |
 | `publish.py` | 电子书发布队列：后台单线程跑 vitepress（V1 build.py 平移），状态写 `assets.publish` | M2 |
 | `assets.py`（routers） | 资产域 13 接口（D17 合一）：CRUD + bucket 挪动 + 文件树七动作 + 课件 + 发布 + 打包 | M2 |

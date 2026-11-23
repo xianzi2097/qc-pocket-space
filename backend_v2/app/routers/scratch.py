@@ -5,14 +5,14 @@
 
 学生侧（不登录，机位 token 即身份）：
   POST /api/scratch-codes              注册/续期 → {code, token}（存 localStorage）
-  PUT  /api/scratch-codes/{code}       角标点击提交 sb3（覆盖式）
+  PUT  /api/scratch-codes/{code}       菜单栏按钮点击提交 sb3（覆盖式）
 老师侧（登录）：
   GET  /api/scratch-codes              提交列表（红点轮询同一接口，本机比对 lastSeen）
   GET  /api/scratch-codes/{code}/download  最新 sb3 字节（新标签页只读打开）
 
 设计要点（2026-11-23 与用户对齐）：
   · 零长连接：学生发、老师读，都是各自主动找公网服务器（NAT 里出外进）
-  · 码只是显示名：老师瞄角标用；身份是 token，拿别人的码提交会被 403
+  · 码只是显示名：老师瞄按钮用；身份是 token，拿别人的码提交会被 403
   · 无教室概念：学生不登录，系统不知道教室；服务器发码保证全局唯一
   · 码池自愈：24h 静默回收；池见底强踢最久未动的，注册永不卡死
 """
@@ -144,7 +144,7 @@ async def submit_code(
     db: DbSession = Depends(get_db),
     session: ScratchSession = Depends(get_scratch_session),
 ):
-    """提交当前 sb3（角标点击）：覆盖式只留最新，流式落盘 + 同步行"""
+    """提交当前 sb3（菜单栏按钮点击）：覆盖式只留最新，流式落盘 + 同步行"""
     _check_code(code)
     if session.code != code:
         raise ApiError(E_FORBIDDEN, "机位码不匹配", 403)
