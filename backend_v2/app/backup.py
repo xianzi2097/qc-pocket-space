@@ -45,23 +45,39 @@ def _snapshot_db(src: Path, dst: Path) -> None:
 
 
 def do_backup() -> str:
-    """执行一次全量备份，返回文件名（v2_auto_YYYYmmdd_HHMMSS.zip）"""
+    """执行一次全量备份，返回文件名（v2_auto_YYYYmmdd_HHMMSS.zip）
+
+    空包防线（2026-11-24 修，11/18~20 三天空包事故）：
+      · 写包中途异常 → 删掉半成品再抛（否则 with 收尾会留 22 字节空包，
+        被 _last_backup_ts 当成功、把下次备份推迟 24h，连错三天无人知）
+      · 收尾后校验条目数，0 条同样判失败删除
+    """
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     dst = BACKUP_ROOT / f"{_PREFIX}{ts}.zip"
     BACKUP_ROOT.mkdir(parents=True, exist_ok=True)
 
-    with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zf:
-        if config.DB_PATH.exists():                          # 1. 数据库 → 一致快照
-            with tempfile.TemporaryDirectory(prefix="qc_v2_backup_") as tmp:
-                snap = Path(tmp) / config.DB_PATH.name
-                _snapshot_db(config.DB_PATH, snap)
-                zf.write(snap, f"data_v2/{config.DB_PATH.name}")
-        for path in config.DATA_ROOT.rglob("*"):             # 2. 其余文件原样入包
-            if not path.is_file():
-                continue
-            if path.name == config.DB_PATH.name or path.name.endswith((".db-wal", ".db-shm")):
-                continue                                     # db 已由快照覆盖
-            zf.write(path, Path("data_v2") / path.relative_to(config.DATA_ROOT))
+    try:
+        with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zf:
+            if config.DB_PATH.exists():                          # 1. 数据库 → 一致快照
+                with tempfile.TemporaryDirectory(prefix="qc_v2_backup_") as tmp:
+                    snap = Path(tmp) / config.DB_PATH.name
+                    _snapshot_db(config.DB_PATH, snap)
+                    zf.write(snap, f"data_v2/{config.DB_PATH.name}")
+            for path in config.DATA_ROOT.rglob("*"):             # 2. 其余文件原样入包
+                if not path.is_file():
+                    continue
+                if path.name == config.DB_PATH.name or path.name.endswith((".db-wal", ".db-shm")):
+                    continue                                     # db 已由快照覆盖
+                zf.write(path, Path("data_v2") / path.relative_to(config.DATA_ROOT))
+        with zipfile.ZipFile(dst) as zf:                         # 3. 收尾验收：空包不算成功
+            if not zf.namelist():
+                raise RuntimeError("备份包 0 条目（空包），判定失败")
+    except Exception:
+        try:
+            dst.unlink(missing_ok=True)                          # 半成品/空包一律清掉
+        except OSError:
+            pass
+        raise
 
     _cleanup_old()
     return dst.name
@@ -80,11 +96,24 @@ def _cleanup_old(keep: int = KEEP) -> None:
 
 
 def _last_backup_ts() -> float:
+    """最近一次**有效**备份的 mtime；空包/截断/损坏包不入账。
+
+    只认能打开且有条目的 zip：垃圾包若入账，会把下次备份推迟 24h
+    （11/18~20 空包连错三天的放大器）。
+    """
     if not BACKUP_ROOT.is_dir():
         return 0.0
-    files = [f for f in BACKUP_ROOT.iterdir()
-             if f.is_file() and f.name.startswith(_PREFIX) and f.name.endswith(".zip")]
-    return max((f.stat().st_mtime for f in files), default=0.0)
+    stamps = []
+    for f in BACKUP_ROOT.iterdir():
+        if not (f.is_file() and f.name.startswith(_PREFIX) and f.name.endswith(".zip")):
+            continue
+        try:
+            with zipfile.ZipFile(f) as zf:
+                if zf.namelist():
+                    stamps.append(f.stat().st_mtime)
+        except (OSError, zipfile.BadZipFile):
+            continue                                          # 截断/损坏包（如硬杀残留）
+    return max(stamps, default=0.0)
 
 
 def _backup_loop() -> None:

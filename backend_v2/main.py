@@ -35,6 +35,25 @@ logging.basicConfig(
     format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     stream=sys.stdout,
 )
+
+# 文件日志（2026-11-24 修）：此前异常只进启动器界面文本框、关窗即丢
+# （11/18~20 三天空包、根因无法追溯的教训）→ 落盘 + 轮转，出事翻 logs/backend.log
+# 位置：DATA_ROOT 同级 logs/（本地=工作区根，服务器=C:\QC-Packet\logs，不进 git、不进备份）
+try:
+    from logging.handlers import RotatingFileHandler
+
+    _log_dir = config.DATA_ROOT.parent / "logs"
+    _log_dir.mkdir(parents=True, exist_ok=True)
+    _file_handler = RotatingFileHandler(
+        _log_dir / "backend.log", maxBytes=2_000_000, backupCount=3, encoding="utf-8"
+    )
+    _file_handler.setFormatter(
+        logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
+    )
+    logging.getLogger().addHandler(_file_handler)
+except OSError:  # 日志目录不可写也绝不能挡住服务启动
+    pass
+
 logger = logging.getLogger("codenova.v2")
 
 DEFAULT_ADMIN_PASSWORD = "111111"
