@@ -67,7 +67,7 @@ def _secret(name: str, default: str = "") -> str:
     return default
 
 
-LLM_BASE_URL = _secret("QC_V2_LLM_URL", "https://qwen.codenova.cn").rstrip("/")
+LLM_CHAT_URL = _secret("QC_V2_LLM_URL", "https://qwen.codenova.cn/v1/chat/completions").rstrip("/")
 LLM_API_KEY = _secret("QC_V2_LLM_KEY", "")
 LLM_MODEL = _secret("QC_V2_LLM_MODEL", "q")
 try:

@@ -393,7 +393,7 @@ trash(
 ### 3.13 小橙同学（chat · 2026-11-26）
 
 > **公开 AI 聊天浮窗**：前端右下角 🍊 按钮弹小窗，无登录、无会话表、**服务端零记忆**（上下文由前端每次携带最近 ≤12 条）。
-> **链路**：`POST /api/chat` → 注入服务端人设 system（小橙同学，前端拿不到）→ 转发 LLM 网关（`qwen.codenova.cn`，OpenAI 兼容 `/v1/chat/completions`，key 在服务端环境变量 `QC_V2_LLM_KEY` / `secrets.env`，**不进代码库**）→ `{reply}`。
+> **链路**：`POST /api/chat` → 注入服务端人设 system（小橙同学，前端拿不到）→ 转发 LLM 网关（`QC_V2_LLM_URL` = **完整 chat 端点**，OpenAI 兼容，如智谱 `open.bigmodel.cn/api/paas/v4/chat/completions`；key 在服务端环境变量 `QC_V2_LLM_KEY` / `secrets.env`，**不进代码库**）→ `{reply}`。
 > **防护**：每 IP 10 次/分钟内存限流（429/2029）；消息 1~12 条、单条 1~2000 字、role 仅 `user|assistant`；上游故障统一翻译成人话（502/9000），不漏网关细节。
 
 | 方法 | 路径 | 功能 | 权限 |

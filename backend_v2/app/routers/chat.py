@@ -73,7 +73,7 @@ async def _call_llm(messages: list[dict]) -> str:
     try:
         async with httpx.AsyncClient(timeout=config.LLM_TIMEOUT) as client:
             resp = await client.post(
-                f"{config.LLM_BASE_URL}/v1/chat/completions",
+                config.LLM_CHAT_URL,   # 完整端点（各网关路径不一，不再拼接 /v1）
                 json=payload,
                 headers={"Authorization": f"Bearer {config.LLM_API_KEY}"},
             )
