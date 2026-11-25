@@ -79,3 +79,6 @@ runtime/vitepress-template/docs/out/
 # Ä£°å¹¤×÷Çø£¨publish.py Ã¿´ÎäÖÈ¾Çå¿ÕÖØ½¨£¬Ö»±£Áô .vitepress ÅäÖÃ£©
 runtime/vitepress-template/docs/*
 !runtime/vitepress-template/docs/.vitepress/
+
+# å°æ©™åŒå­¦ LLM ç½‘å…³æœºå¯†ï¼ˆkey åªæ´»åœ¨æœ¬æœº/æœåŠ¡å™¨ï¼Œç»ä¸è¿›åº“ï¼‰
+backend_v2/secrets.env
