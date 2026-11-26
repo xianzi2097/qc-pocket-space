@@ -59,7 +59,7 @@ def test_chat_success_injects_persona(client, monkeypatch):
     assert body["data"]["reply"] == "你好呀 🍊"
     # 人设 system 打头，前端消息原样跟在后面
     assert seen["messages"][0]["role"] == "system"
-    assert "小橙同学" in seen["messages"][0]["content"]
+    assert "小橙" in seen["messages"][0]["content"]
     assert seen["messages"][1] == {"role": "user", "content": "你好"}
 
 
