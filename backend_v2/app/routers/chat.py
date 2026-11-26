@@ -9,6 +9,7 @@ POST /api/chat：前端浮窗把最近几条消息发来 → 注入「小橙」�
   · 每 IP 10 次/分钟内存限流——公网口子，防手滑刷爆网关
 """
 import logging
+import re
 import time
 from collections import defaultdict, deque
 from typing import Literal
@@ -80,6 +81,28 @@ def _throttle(ip: str) -> None:
     queue.append(now)
 
 
+# emoji 治理（确定性，模型违规也过不去）：开头的删掉；总数 >1 只留最后一个
+# 🪤 Python 坑：emoji 是单个码点（U+1F604），JS 那套 UTF-16 代理对区间 [\uD83C-...] 在 Python 里匹配不到
+_EMOJI_CORE = r'(?:[☀-➿⬀-⯿]|[\U0001F000-\U0001FFFF])(?:️)?'
+_EMOJI_RE = re.compile(_EMOJI_CORE)
+_EMOJI_AT_START_RE = re.compile(r'^\s*' + _EMOJI_CORE + r'(?:\s*' + _EMOJI_CORE + r')*\s*')
+
+
+def _trim_emoji(text: str) -> str:
+    """人设要求：emoji ≤1 个且只能在结尾。提示词治不住小模型，这里兜底强制执行"""
+    text = _EMOJI_AT_START_RE.sub('', text)
+    matches = list(_EMOJI_RE.finditer(text))
+    if len(matches) > 1:
+        last = matches[-1]
+        parts, prev = [], 0
+        for m in matches[:-1]:
+            parts.append(text[prev:m.start()])
+            prev = m.end()
+        parts.append(text[prev:])
+        text = ''.join(parts)
+    return text
+
+
 async def _call_llm(messages: list[dict]) -> str:
     """转发网关；一切上游问题都翻译成人话，不把内部细节漏给前端"""
     if not config.LLM_API_KEY:
@@ -120,5 +143,5 @@ async def chat(req: ChatRequest, request: Request):
     _throttle(ip)
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
     messages += [{"role": m.role, "content": m.content} for m in req.messages]
-    reply = await _call_llm(messages)
+    reply = _trim_emoji(await _call_llm(messages))
     return ok({"reply": reply})

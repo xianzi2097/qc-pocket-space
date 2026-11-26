@@ -93,3 +93,12 @@ def test_chat_rate_limited_per_ip(client):
     body = res.json()
     assert body["code"] == 2029
     assert "一分钟" in body["msg"]
+
+
+def test_emoji_trim_enforces_single_tail_emoji():
+    """emoji 治理：开头的删、总数>1 只留最后一个（模型违规也过不去的确定性闸门）"""
+    out = chat_module._trim_emoji("😄 开头好 😊 中间内容 😂")
+    assert out.strip().endswith("😂")
+    assert "😄" not in out and "😊" not in out
+    assert chat_module._trim_emoji("嗨，这是正常的一句话。") == "嗨，这是正常的一句话。"
+    assert chat_module._trim_emoji("😊 只有开头的") .lstrip() .startswith("只有开头的")
