@@ -110,7 +110,7 @@
 - **时间**：`YYYY-MM-DD HH:MM:SS`（本地时间）
 - **删除**：进回收站（软删）；"彻底删除"是独立动作 —— **账号类例外：只停用、永不彻底删（2026-10-07 拍板，A6）**
 - **写接口幂等**：同参数重复提交不产生重复数据（覆盖式保存用 `PUT`）
-- **文件上传**：`multipart/form-data`，字段 `file` + `path`（相对路径）；课件/树上传 ≤50MB，头像 ≤2MB
+- **文件上传**：`multipart/form-data`，字段 `file` + `path`（相对路径）；课件/树上传 ≤500MB，头像 ≤2MB
 - **分页**：消息、笔记支持 `?page=&page_size=`（默认 20）；其余列表数据量小，默认全量返回
 - **健康检查**：`GET /api/health` → 信封返回 `{status:"up", version}`，供前端/部署探活（无鉴权）
 - **鉴权位置**：每个 handler 第一行做权限判断，**不进中间件统一拦截**（避免误伤公开接口）
@@ -294,7 +294,7 @@ trash(
 |---|---|---|---|
 | GET | `.../files?path=` | 列目录（含自定义排序、文件大小/时间） | 同资源读权限 |
 | GET | `.../files/download?path=` | 下载单文件 | 同上 |
-| POST | `.../files/upload` | 上传（multipart：`file` + `path`，≤50MB） | 写权限 |
+| POST | `.../files/upload` | 上传（multipart：`file` + `path`，≤500MB） | 写权限 |
 | POST | `.../files/mkdir` | 建文件夹 | 写权限 |
 | PATCH | `.../files/rename` | 重命名（body: `path`,`new_name`） | 写权限 |
 | DELETE | `.../files?path=` | 物理删除（树内删除，不经回收站） | 写权限 |
@@ -438,7 +438,7 @@ trash(
 | 每日自动备份 | `backup.py` 平移（备份 `data/` + `*.db`） |
 | 启动自检 | admin 种子 + 目录自检 |
 | 电子书发布队列 | `build.py` 平移（vitepress 渲染） |
-| 文件大小限制 | 50MB / 2MB |
+| 文件大小限制 | 500MB / 2MB |
 
 ---
 

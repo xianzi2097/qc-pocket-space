@@ -16,7 +16,7 @@
 │                      │                            │（清单在前端，后端只存标记）   │
 │ MAX_USERNAME_LEN     │ 64                         │ 用户名最大长度             │
 │ AVATAR_MAX_BYTES     │ 2 MB                       │ 头像上传上限               │
-│ UPLOAD_MAX_BYTES     │ 50 MB                      │ 课件/文件树上传上限         │
+│ UPLOAD_MAX_BYTES     │ 500 MB                     │ 课件/文件树上传上限         │
 │ RECENT_OPENS_LIMIT   │ 6 条                       │ "最近打开"最多记几条        │
 │ _SUBDIRS             │ users/courses/resources/   │ 启动时自动创建的子目录      │
 │                      │ trash                      │                          │
@@ -44,7 +44,7 @@ MIN_PASSWORD_LEN = 6
 DEFAULT_ACCOUNT_PASSWORD = "123456"   # 批量注册未指定密码时的默认值（≥6 位，建完提示改）
 MAX_USERNAME_LEN = 64
 AVATAR_MAX_BYTES = 5 * 1024 * 1024    # 头像上传上限（按 500 人规模机构定，2026-10-06 用户拍板）
-UPLOAD_MAX_BYTES = 50 * 1024 * 1024
+UPLOAD_MAX_BYTES = 500 * 1024 * 1024
 RECENT_OPENS_LIMIT = 6
 # emoji 预设头像的标记形如 "avatar_07"；清单在前端常量（V1 的 AVATARS，20+ 个），后端只存标记
 AVATAR_MARKER_PATTERN = "avatar_"
